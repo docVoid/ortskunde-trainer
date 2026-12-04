@@ -20,7 +20,8 @@ export interface MapViewProps {
 
 const EMPTY_COLLECTION = { type: "FeatureCollection" as const, features: [] };
 
-const ULM_CENTER: LngLat = [9.99, 48.4];
+const GERMANY_CENTER: LngLat = [10.45, 51.16];
+const OVERVIEW_ZOOM = 5.5;
 const START_ZOOM = 12.5;
 const LOAD_TIMEOUT_MS = 15_000;
 const TARGET_RED = "#a8261d";
@@ -123,8 +124,8 @@ export function MapView({
       map = new ml.Map({
         container: container.current,
         style: source.style as string | StyleSpecification,
-        center: view?.center ?? ULM_CENTER,
-        zoom: view?.zoom ?? START_ZOOM,
+        center: view?.center ?? start ?? GERMANY_CENTER,
+        zoom: view?.zoom ?? (start ? START_ZOOM : OVERVIEW_ZOOM),
         attributionControl: { compact: false, customAttribution: attribution(source.kind) },
         dragRotate: false,
         pitchWithRotate: false,

@@ -11,3 +11,7 @@ export function categoriesFromParam(value: string | null): Category[] {
 export function filterByCategories(entries: Entry[], categories: Category[]): Entry[] {
   return categories.length ? entries.filter((e) => categories.includes(e.category)) : entries;
 }
+
+export function editorPath(slug: string): string {
+  return `/bearbeiten/?kennung=${encodeURIComponent(slug)}`;
+}
