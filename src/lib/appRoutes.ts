@@ -1,0 +1,15 @@
+export const OFFLINE_ROUTES = [
+  "/",
+  "/eintrag/",
+  "/editor/",
+  "/fortschritt/",
+  "/katalog/",
+  "/kataloge/",
+  "/freischalten/",
+  "/erstellen/",
+  "/bearbeiten/",
+  "/lernen/",
+  "/lernen/fahrt/",
+  "/lernen/karten/",
+  "/pruefung/",
+] as const;

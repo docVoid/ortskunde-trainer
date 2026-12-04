@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "@jest/globals";
 import demo from "@/data/demo-catalog.json";
 import { validateCatalog } from "./schema";
 

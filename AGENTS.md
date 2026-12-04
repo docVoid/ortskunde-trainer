@@ -27,4 +27,5 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - No magic numbers or strings: use named constants.
 - All code in English: identifiers, file names, scripts, CSS variables and classes, values in code, test descriptions, log messages. Only text users see in the app is German (UI, error messages shown in the app, route folders like `/lernen`, because they are visible as URLs).
 - Field names of the catalog format (`src/lib/schema.ts`) stay stable.
-- Before finishing: `npx vitest run`, `npx tsc --noEmit`, `npm run build`.
+- Tests use Jest (`next/jest`), imports from `@jest/globals`.
+- Before finishing: `npm test`, `npx tsc --noEmit`, `npm run build`.
