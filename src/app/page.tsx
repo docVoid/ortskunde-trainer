@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useAppData } from "@/components/AppData";
+import { EmptyCatalogNotice } from "@/components/catalogs/EmptyCatalogNotice";
 import { ToggleButton } from "@/components/Controls";
 import { CategoryStripe, CategoryFilter } from "@/components/Category";
 import { Star } from "@/components/Icons";
@@ -37,12 +38,20 @@ export default function Lookup() {
     <div>
       {catalog.demo && (
         <p className="mb-4 border-l-4 border-warn pl-3 text-[15px]">
-          Du siehst den <strong>Demo-Katalog</strong> mit frei gewählten Beispielzielen. Deinen eigenen Katalog kannst du
-          unter{" "}
+          Du siehst den <strong>Demo-Katalog</strong> mit frei gewählten Beispielzielen. Den Katalog deiner Feuerwehr findest
+          du unter{" "}
+          <Link href="/kataloge/" className="underline underline-offset-2">
+            öffentliche Kataloge
+          </Link>
+          , mit{" "}
+          <Link href="/freischalten/" className="underline underline-offset-2">
+            Kennung und Code
+          </Link>{" "}
+          oder als Datei unter{" "}
           <Link href="/katalog/" className="underline underline-offset-2">
             Einstellungen
-          </Link>{" "}
-          einlesen.
+          </Link>
+          .
         </p>
       )}
 
@@ -119,7 +128,11 @@ export default function Lookup() {
           );
         })}
       </ul>
-      {hit.length === 0 && <p className="py-6 text-muted">Nichts gefunden. Filter oder Suchbegriff ändern.</p>}
+      {catalog.entries.length === 0 ? (
+        <EmptyCatalogNotice className="my-6" />
+      ) : (
+        hit.length === 0 && <p className="py-6 text-muted">Nichts gefunden. Filter oder Suchbegriff ändern.</p>
+      )}
 
     </div>
   );

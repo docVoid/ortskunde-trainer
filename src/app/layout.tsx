@@ -8,6 +8,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
 import { AppDataProvider } from "@/components/AppData";
 import { AppShell } from "@/components/AppShell";
+import { CatalogProvider } from "@/components/catalogs/CatalogProvider";
 import { RegisterServiceWorker } from "@/components/RegisterServiceWorker";
 
 export const metadata: Metadata = {
@@ -45,10 +46,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {process.env.NODE_ENV !== "production" && <script dangerouslySetInnerHTML={{ __html: unregisterOldServiceWorkersInDev }} />}
       </head>
       <body>
-        <AppDataProvider>
-          <AppShell>{children}</AppShell>
-          <RegisterServiceWorker />
-        </AppDataProvider>
+        <CatalogProvider>
+          <AppDataProvider>
+            <AppShell>{children}</AppShell>
+            <RegisterServiceWorker />
+          </AppDataProvider>
+        </CatalogProvider>
       </body>
     </html>
   );

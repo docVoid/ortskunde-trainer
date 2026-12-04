@@ -1,54 +1,29 @@
 "use client";
 
-import { useRef, useState } from "react";
+import Link from "next/link";
+import { useState } from "react";
 import { useAppData } from "@/components/AppData";
 import { Button, Feedback, Checkbox, ToggleButton } from "@/components/Controls";
 import { CategoryCounts } from "@/components/Category";
 import { OfflineMap } from "@/components/OfflineMap";
-import { replaceUmlauts } from "@/lib/names";
-import { validateCatalog, type Catalog } from "@/lib/schema";
+import { CatalogFileImport } from "@/components/catalogs/CatalogFileImport";
+import { useCatalogs } from "@/components/catalogs/CatalogProvider";
+import { MyCatalogs } from "@/components/catalogs/MyCatalogs";
+import { fileCatalog } from "@/lib/catalogLibrary";
+import { downloadCatalog } from "@/lib/download";
 import type { Settings } from "@/lib/storage";
 
-function fileName(k: Catalog) {
-  const base = replaceUmlauts(k.name.toLowerCase())
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-  return `${base || "katalog"}.katalog.json`;
-}
+const ONLINE_LINKS = [
+  { href: "/kataloge/", label: "Öffentliche Kataloge" },
+  { href: "/freischalten/", label: "Mit Code freischalten" },
+  { href: "/erstellen/", label: "Katalog erstellen" },
+  { href: "/bearbeiten/", label: "Online-Katalog bearbeiten" },
+];
 
 export default function CatalogPage() {
-  const { catalog, setCatalog, resetToDemo, settings, updateSettings } = useAppData();
-  const file = useRef<HTMLInputElement>(null);
-  const [errors, setErrors] = useState<string[] | null>(null);
-  const [preview, setPreview] = useState<Catalog | null>(null);
+  const { catalog, settings, updateSettings } = useAppData();
+  const { addCatalog } = useCatalogs();
   const [message, setMessage] = useState<string | null>(null);
-
-  const importFile = async (f: File | undefined) => {
-    setErrors(null);
-    setPreview(null);
-    setMessage(null);
-    if (!f) return;
-    let data: unknown;
-    try {
-      data = JSON.parse(await f.text());
-    } catch {
-      setErrors(["Die Datei ist kein gültiges JSON. Bitte die exportierte Katalogdatei (.katalog.json) wählen."]);
-      return;
-    }
-    const r = validateCatalog(data);
-    if (r.ok) setPreview(r.catalog);
-    else setErrors(r.errors);
-  };
-
-  const exportCatalog = () => {
-    const blob = new Blob([JSON.stringify(catalog, null, 1)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = fileName(catalog);
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
 
   const approachStatusCount = (st: string) => catalog.entries.reduce((s, e) => s + e.approaches.filter((a) => a.status === st).length, 0);
 
@@ -70,76 +45,54 @@ export default function CatalogPage() {
           Anfahrten: {approachStatusCount("verified")} geprüft, {approachStatusCount("matched")} abgeglichen, {approachStatusCount("unverified")} ungeprüft.
         </p>
         <div className="mt-3 flex flex-wrap gap-3">
-          <Button onClick={exportCatalog}>Katalog exportieren</Button>
-          {!catalog.demo && (
-            <Button
-              kind="quiet"
-              onClick={async () => {
-                await resetToDemo();
-                setMessage("Demo-Katalog wieder aktiv. Dein Lernstand zum eigenen Katalog bleibt gespeichert.");
-              }}
-            >
-              Zum Demo-Katalog wechseln
-            </Button>
-          )}
+          <Button onClick={() => downloadCatalog(catalog)}>Katalog exportieren</Button>
         </div>
+      </section>
+
+      <section className="mt-8" aria-labelledby="h-mine">
+        <h2 id="h-mine" className="heading text-xl">
+          Meine Kataloge
+        </h2>
+        <p className="text-[15px] mt-1">
+          Alle Kataloge sind auf diesem Gerät gespeichert und funktionieren offline. Lernstand und Merkliste gelten je Katalog.
+        </p>
+        <MyCatalogs />
+      </section>
+
+      <section className="mt-8" aria-labelledby="h-online">
+        <h2 id="h-online" className="heading text-xl">
+          Online-Kataloge
+        </h2>
+        <p className="text-[15px] mt-1">
+          Feuerwehren können Kataloge online bereitstellen. Öffentliche Kataloge kann jeder abonnieren, private werden mit
+          Kennung und Mitglieder-Code freigeschaltet. Mit Verbindung prüft die App, ob es eine neue Version gibt.
+        </p>
+        <ul className="mt-2 space-y-1.5">
+          {ONLINE_LINKS.map(({ href, label }) => (
+            <li key={href}>
+              <Link href={href} className="underline underline-offset-2">
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="mt-8" aria-labelledby="h-import">
         <h2 id="h-import" className="heading text-xl">
-          Eigenen Katalog einlesen
+          Katalog aus Datei einlesen
         </h2>
         <p className="text-[15px] mt-1">
-          Die Datei wird nur auf diesem Gerät gespeichert (im Browser) und funktioniert danach offline. Nichts wird
+          Die Datei wird nur auf diesem Gerät gespeichert (im Browser) und funktioniert danach offline. Dabei wird nichts
           hochgeladen.
         </p>
-        <input
-          ref={file}
-          type="file"
-          accept=".json,application/json"
-          className="sr-only"
-          id="catalog-file"
-          onChange={(e) => importFile(e.target.files?.[0])}
+        <CatalogFileImport
+          confirmLabel="Übernehmen"
+          onConfirm={async (imported) => {
+            await addCatalog(fileCatalog(imported));
+            setMessage(`„${imported.name}“ ist jetzt aktiv.`);
+          }}
         />
-        <label htmlFor="catalog-file" className="mt-3 h-12 px-5 inline-flex items-center border border-ink cursor-pointer hover:bg-ink/5">
-          Datei wählen …
-        </label>
-
-        {errors && (
-          <div className="mt-3">
-            <Feedback kind="wrong">
-              <p className="font-semibold">Die Datei konnte nicht übernommen werden:</p>
-              <ul className="list-disc pl-5 mt-1 text-[15px]">
-                {errors.map((f, i) => (
-                  <li key={i}>{f}</li>
-                ))}
-              </ul>
-            </Feedback>
-          </div>
-        )}
-        {preview && (
-          <div className="mt-3 border border-rule p-3">
-            <p>
-              <strong>{preview.name}</strong> mit {preview.entries.length} Einträgen
-              {preview.asOf ? `, Stand ${preview.asOf}` : ""}.
-            </p>
-            <CategoryCounts entries={preview.entries} className="mt-1" />
-            <div className="mt-3 flex gap-3">
-              <Button
-                kind="primary"
-                onClick={async () => {
-                  await setCatalog(preview);
-                  setPreview(null);
-                  if (file.current) file.current.value = "";
-                  setMessage(`„${preview.name}“ ist jetzt aktiv.`);
-                }}
-              >
-                Übernehmen
-              </Button>
-              <Button onClick={() => setPreview(null)}>Verwerfen</Button>
-            </div>
-          </div>
-        )}
         {message && (
           <div className="mt-3">
             <Feedback kind="correct">{message}</Feedback>
