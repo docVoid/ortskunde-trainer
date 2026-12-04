@@ -1,0 +1,2104 @@
+{
+ "format": "ortskunde-catalog",
+ "version": 1,
+ "name": "Demo-Katalog",
+ "asOf": "2026-12-04",
+ "demo": true,
+ "hint": "Frei gewählte Beispielziele zum Ausprobieren. Kein Prüfungskatalog. Anfahrten sind ungeprüfte Routing-Vorschläge. Kartendaten © OpenStreetMap-Mitwirkende (ODbL).",
+ "rules": {
+  "minutes": 20,
+  "count": {
+   "green": 4,
+   "yellow": 3,
+   "red": 3,
+   "blue": 2
+  },
+  "toPass": {
+   "green": 3,
+   "yellow": 2,
+   "red": 1,
+   "blue": 2
+  },
+  "maxGap": 2
+ },
+ "start": {
+  "name": "Feuerwache, Keplerstraße",
+  "hint": "Erster Schritt ist das Einmünden in bzw. Überqueren der Karlstraße.",
+  "point": [
+   9.9922,
+   48.40552
+  ]
+ },
+ "entries": [
+  {
+   "id": "demo-green-1",
+   "number": 1,
+   "category": "green",
+   "name": "Zeitblomstraße",
+   "aliases": [],
+   "district": "Mitte",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       9.99421,
+       48.40436
+      ],
+      [
+       9.99416,
+       48.40434
+      ],
+      [
+       9.9941,
+       48.40432
+      ],
+      [
+       9.99402,
+       48.4043
+      ],
+      [
+       9.99374,
+       48.40423
+      ],
+      [
+       9.99327,
+       48.40411
+      ],
+      [
+       9.99318,
+       48.40409
+      ],
+      [
+       9.99315,
+       48.40408
+      ],
+      [
+       9.99303,
+       48.40406
+      ],
+      [
+       9.99291,
+       48.40403
+      ],
+      [
+       9.99287,
+       48.40402
+      ],
+      [
+       9.99286,
+       48.40401
+      ],
+      [
+       9.99237,
+       48.40389
+      ],
+      [
+       9.99217,
+       48.40384
+      ],
+      [
+       9.99193,
+       48.40378
+      ],
+      [
+       9.99192,
+       48.40378
+      ],
+      [
+       9.99189,
+       48.40377
+      ],
+      [
+       9.99188,
+       48.40377
+      ],
+      [
+       9.99179,
+       48.40375
+      ],
+      [
+       9.99172,
+       48.40373
+      ],
+      [
+       9.99164,
+       48.40371
+      ],
+      [
+       9.9913,
+       48.40362
+      ],
+      [
+       9.99071,
+       48.40347
+      ],
+      [
+       9.99066,
+       48.40346
+      ],
+      [
+       9.99059,
+       48.40344
+      ]
+     ],
+     [
+      [
+       9.98558,
+       48.40258
+      ],
+      [
+       9.98579,
+       48.40225
+      ],
+      [
+       9.98569,
+       48.40223
+      ],
+      [
+       9.98561,
+       48.40221
+      ],
+      [
+       9.98497,
+       48.40205
+      ],
+      [
+       9.98481,
+       48.40231
+      ],
+      [
+       9.98463,
+       48.40246
+      ],
+      [
+       9.98457,
+       48.40251
+      ],
+      [
+       9.98455,
+       48.40254
+      ],
+      [
+       9.98435,
+       48.4029
+      ],
+      [
+       9.98418,
+       48.40322
+      ]
+     ],
+     [
+      [
+       9.98895,
+       48.40303
+      ],
+      [
+       9.98886,
+       48.403
+      ],
+      [
+       9.98884,
+       48.403
+      ],
+      [
+       9.98868,
+       48.40296
+      ],
+      [
+       9.98866,
+       48.40295
+      ],
+      [
+       9.98846,
+       48.4029
+      ],
+      [
+       9.98843,
+       48.4029
+      ],
+      [
+       9.98799,
+       48.40279
+      ],
+      [
+       9.98785,
+       48.40275
+      ],
+      [
+       9.98777,
+       48.40273
+      ],
+      [
+       9.9877,
+       48.40272
+      ],
+      [
+       9.98762,
+       48.4027
+      ],
+      [
+       9.98718,
+       48.40258
+      ],
+      [
+       9.98697,
+       48.40253
+      ],
+      [
+       9.98694,
+       48.40252
+      ],
+      [
+       9.98691,
+       48.40252
+      ],
+      [
+       9.98679,
+       48.40249
+      ],
+      [
+       9.98674,
+       48.40247
+      ],
+      [
+       9.98667,
+       48.40246
+      ],
+      [
+       9.98662,
+       48.40244
+      ],
+      [
+       9.98655,
+       48.40243
+      ],
+      [
+       9.98651,
+       48.40242
+      ],
+      [
+       9.98642,
+       48.4024
+      ],
+      [
+       9.9863,
+       48.40238
+      ],
+      [
+       9.98626,
+       48.40237
+      ],
+      [
+       9.98621,
+       48.40236
+      ],
+      [
+       9.98579,
+       48.40225
+      ]
+     ],
+     [
+      [
+       9.98497,
+       48.40205
+      ],
+      [
+       9.98467,
+       48.40196
+      ],
+      [
+       9.98454,
+       48.40193
+      ],
+      [
+       9.98433,
+       48.40188
+      ]
+     ]
+    ]
+   },
+   "targetPoint": [
+    9.98868,
+    48.40296
+   ],
+   "reviewStatus": "ok",
+   "approaches": [
+    {
+     "id": "demo-green-1-r1",
+     "source": "routing",
+     "status": "unverified",
+     "steps": [
+      {
+       "direction": "right",
+       "label": "Karlstraße",
+       "aliases": [
+        "L 1079",
+        "L1079"
+       ]
+      },
+      {
+       "direction": "left",
+       "label": "Ensingerstraße",
+       "aliases": []
+      },
+      {
+       "direction": "right",
+       "label": "Zeitblomstraße",
+       "aliases": []
+      }
+     ],
+     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+    }
+   ]
+  },
+  {
+   "id": "demo-green-2",
+   "number": 2,
+   "category": "green",
+   "name": "Syrlinstraße",
+   "aliases": [],
+   "district": "Mitte",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       9.99114,
+       48.40182
+      ],
+      [
+       9.99112,
+       48.40188
+      ],
+      [
+       9.99112,
+       48.40191
+      ],
+      [
+       9.99111,
+       48.40192
+      ],
+      [
+       9.99111,
+       48.40194
+      ],
+      [
+       9.99105,
+       48.40217
+      ],
+      [
+       9.99101,
+       48.40231
+      ],
+      [
+       9.991,
+       48.40237
+      ],
+      [
+       9.99085,
+       48.40295
+      ],
+      [
+       9.99083,
+       48.40301
+      ],
+      [
+       9.9908,
+       48.40306
+      ],
+      [
+       9.99079,
+       48.40308
+      ],
+      [
+       9.99061,
+       48.4034
+      ],
+      [
+       9.9906,
+       48.40341
+      ],
+      [
+       9.99059,
+       48.40344
+      ],
+      [
+       9.99057,
+       48.40347
+      ],
+      [
+       9.99056,
+       48.4035
+      ],
+      [
+       9.99035,
+       48.40388
+      ],
+      [
+       9.99034,
+       48.40388
+      ],
+      [
+       9.99027,
+       48.404
+      ],
+      [
+       9.99018,
+       48.40416
+      ],
+      [
+       9.99012,
+       48.40427
+      ],
+      [
+       9.98995,
+       48.40457
+      ],
+      [
+       9.98986,
+       48.40472
+      ],
+      [
+       9.98985,
+       48.40475
+      ],
+      [
+       9.98981,
+       48.40481
+      ],
+      [
+       9.98976,
+       48.4049
+      ],
+      [
+       9.98973,
+       48.40494
+      ],
+      [
+       9.98966,
+       48.40505
+      ],
+      [
+       9.98961,
+       48.40513
+      ],
+      [
+       9.98947,
+       48.40536
+      ],
+      [
+       9.98931,
+       48.40564
+      ],
+      [
+       9.98924,
+       48.40575
+      ],
+      [
+       9.98916,
+       48.4059
+      ],
+      [
+       9.98905,
+       48.4061
+      ],
+      [
+       9.98884,
+       48.40647
+      ],
+      [
+       9.98875,
+       48.40663
+      ],
+      [
+       9.98861,
+       48.40689
+      ]
+     ]
+    ]
+   },
+   "targetPoint": [
+    9.99027,
+    48.404
+   ],
+   "reviewStatus": "ok",
+   "approaches": [
+    {
+     "id": "demo-green-2-r1",
+     "source": "routing",
+     "status": "unverified",
+     "steps": [
+      {
+       "direction": "right",
+       "label": "Karlstraße",
+       "aliases": [
+        "L 1079",
+        "L1079"
+       ]
+      },
+      {
+       "direction": "left",
+       "label": "Syrlinstraße",
+       "aliases": []
+      }
+     ],
+     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+    }
+   ]
+  },
+  {
+   "id": "demo-green-3",
+   "number": 3,
+   "category": "green",
+   "name": "Wörthstraße",
+   "aliases": [],
+   "district": "Weststadt",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       9.97833,
+       48.39266
+      ],
+      [
+       9.97793,
+       48.39265
+      ],
+      [
+       9.97769,
+       48.39265
+      ],
+      [
+       9.97737,
+       48.39264
+      ],
+      [
+       9.97733,
+       48.39264
+      ],
+      [
+       9.97731,
+       48.39264
+      ],
+      [
+       9.97692,
+       48.39264
+      ],
+      [
+       9.97684,
+       48.39263
+      ],
+      [
+       9.97634,
+       48.39263
+      ],
+      [
+       9.97617,
+       48.39262
+      ],
+      [
+       9.97595,
+       48.39262
+      ],
+      [
+       9.97583,
+       48.39261
+      ],
+      [
+       9.97562,
+       48.39261
+      ],
+      [
+       9.97556,
+       48.3926
+      ],
+      [
+       9.9755,
+       48.3926
+      ],
+      [
+       9.97539,
+       48.3926
+      ],
+      [
+       9.97527,
+       48.3926
+      ],
+      [
+       9.97514,
+       48.3926
+      ],
+      [
+       9.97475,
+       48.3926
+      ],
+      [
+       9.9745,
+       48.39259
+      ],
+      [
+       9.97437,
+       48.39259
+      ],
+      [
+       9.97365,
+       48.39257
+      ],
+      [
+       9.97354,
+       48.39256
+      ],
+      [
+       9.97337,
+       48.39256
+      ],
+      [
+       9.97329,
+       48.39256
+      ],
+      [
+       9.97315,
+       48.3926
+      ],
+      [
+       9.97264,
+       48.39264
+      ],
+      [
+       9.9725,
+       48.39262
+      ],
+      [
+       9.97183,
+       48.39267
+      ],
+      [
+       9.9718,
+       48.39268
+      ],
+      [
+       9.97172,
+       48.39268
+      ],
+      [
+       9.97167,
+       48.39269
+      ],
+      [
+       9.97162,
+       48.39269
+      ],
+      [
+       9.97008,
+       48.39283
+      ],
+      [
+       9.96896,
+       48.39293
+      ],
+      [
+       9.96843,
+       48.39297
+      ],
+      [
+       9.9681,
+       48.393
+      ],
+      [
+       9.96785,
+       48.39301
+      ],
+      [
+       9.96771,
+       48.39305
+      ],
+      [
+       9.96746,
+       48.39307
+      ],
+      [
+       9.96738,
+       48.39308
+      ],
+      [
+       9.96732,
+       48.39308
+      ]
+     ]
+    ]
+   },
+   "targetPoint": [
+    9.97337,
+    48.39256
+   ],
+   "reviewStatus": "ok",
+   "approaches": [
+    {
+     "id": "demo-green-3-r1",
+     "source": "routing",
+     "status": "unverified",
+     "steps": [
+      {
+       "direction": "right",
+       "label": "Karlstraße",
+       "aliases": [
+        "L 1079",
+        "L1079"
+       ]
+      },
+      {
+       "direction": "straight",
+       "label": "Ludwig-Erhard-Brücke",
+       "aliases": []
+      },
+      {
+       "direction": "right",
+       "label": "B28",
+       "aliases": [
+        "Blaubeurer Ring",
+        "B 28"
+       ],
+       "hint": "über Blaubeurer Ring"
+      },
+      {
+       "direction": "straight",
+       "label": "Hindenburgring",
+       "aliases": []
+      },
+      {
+       "direction": "straight",
+       "label": "Söflinger Straße",
+       "aliases": [],
+       "hint": "Kreisverkehr, 1. Ausfahrt"
+      },
+      {
+       "direction": "left",
+       "label": "Elisabethenstraße",
+       "aliases": []
+      },
+      {
+       "direction": "right",
+       "label": "Gneisenaustraße",
+       "aliases": []
+      },
+      {
+       "direction": "left",
+       "label": "Blücherstraße",
+       "aliases": []
+      }
+     ],
+     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+    }
+   ]
+  },
+  {
+   "id": "demo-green-4",
+   "number": 4,
+   "category": "green",
+   "name": "Kässbohrerstraße",
+   "aliases": [],
+   "district": "Weststadt",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      9.97098,
+      48.39789
+     ],
+     [
+      9.97098,
+      48.39783
+     ],
+     [
+      9.97095,
+      48.39744
+     ],
+     [
+      9.97093,
+      48.39714
+     ],
+     [
+      9.97093,
+      48.39681
+     ],
+     [
+      9.97092,
+      48.39605
+     ],
+     [
+      9.97089,
+      48.39574
+     ],
+     [
+      9.97088,
+      48.39568
+     ],
+     [
+      9.97087,
+      48.39553
+     ],
+     [
+      9.97086,
+      48.39545
+     ],
+     [
+      9.97086,
+      48.39538
+     ],
+     [
+      9.97089,
+      48.39527
+     ]
+    ]
+   },
+   "targetPoint": [
+    9.97092,
+    48.39605
+   ],
+   "reviewStatus": "ok",
+   "approaches": [
+    {
+     "id": "demo-green-4-r1",
+     "source": "routing",
+     "status": "unverified",
+     "steps": [
+      {
+       "direction": "right",
+       "label": "Karlstraße",
+       "aliases": [
+        "L 1079",
+        "L1079"
+       ]
+      },
+      {
+       "direction": "straight",
+       "label": "Ludwig-Erhard-Brücke",
+       "aliases": []
+      },
+      {
+       "direction": "right",
+       "label": "B28",
+       "aliases": [
+        "Blaubeurer Ring",
+        "B 28"
+       ],
+       "hint": "über Blaubeurer Ring"
+      },
+      {
+       "direction": "straight",
+       "label": "Hindenburgring",
+       "aliases": []
+      },
+      {
+       "direction": "straight",
+       "label": "Söflinger Straße",
+       "aliases": [],
+       "hint": "Kreisverkehr, 1. Ausfahrt"
+      },
+      {
+       "direction": "right",
+       "label": "Kässbohrerstraße",
+       "aliases": []
+      }
+     ],
+     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+    }
+   ]
+  },
+  {
+   "id": "demo-yellow-1",
+   "number": 1,
+   "category": "yellow",
+   "name": "Platzgasse",
+   "aliases": [],
+   "district": "Mitte",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       9.99116,
+       48.40171
+      ],
+      [
+       9.99117,
+       48.40168
+      ],
+      [
+       9.99118,
+       48.40163
+      ],
+      [
+       9.99119,
+       48.4016
+      ],
+      [
+       9.99121,
+       48.40149
+      ],
+      [
+       9.99122,
+       48.40137
+      ],
+      [
+       9.99122,
+       48.40132
+      ]
+     ],
+     [
+      [
+       9.9911,
+       48.39898
+      ],
+      [
+       9.9911,
+       48.399
+      ],
+      [
+       9.99109,
+       48.39918
+      ],
+      [
+       9.99109,
+       48.39941
+      ],
+      [
+       9.99108,
+       48.39951
+      ],
+      [
+       9.99107,
+       48.39959
+      ],
+      [
+       9.99105,
+       48.39977
+      ],
+      [
+       9.99103,
+       48.39989
+      ],
+      [
+       9.991,
+       48.40009
+      ],
+      [
+       9.99099,
+       48.40034
+      ],
+      [
+       9.99101,
+       48.40053
+      ],
+      [
+       9.99102,
+       48.40064
+      ],
+      [
+       9.99109,
+       48.40101
+      ],
+      [
+       9.99117,
+       48.4013
+      ]
+     ]
+    ]
+   },
+   "targetPoint": [
+    9.99101,
+    48.40053
+   ],
+   "reviewStatus": "ok",
+   "approaches": [
+    {
+     "id": "demo-yellow-1-r1",
+     "source": "routing",
+     "status": "unverified",
+     "steps": [
+      {
+       "direction": "straight",
+       "label": "Keplerstraße",
+       "aliases": [],
+       "hint": "Karlstraße überqueren"
+      },
+      {
+       "direction": "straight",
+       "label": "Hafenbad",
+       "aliases": []
+      },
+      {
+       "direction": "right",
+       "label": "Herrenkellergasse",
+       "aliases": []
+      },
+      {
+       "direction": "left",
+       "label": "Büchsengasse",
+       "aliases": []
+      }
+     ],
+     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+    }
+   ]
+  },
+  {
+   "id": "demo-yellow-2",
+   "number": 2,
+   "category": "yellow",
+   "name": "Schaffnerstraße",
+   "aliases": [],
+   "district": "Mitte",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       9.99083,
+       48.40301
+      ],
+      [
+       9.9909,
+       48.40302
+      ],
+      [
+       9.99117,
+       48.40305
+      ],
+      [
+       9.99149,
+       48.40309
+      ],
+      [
+       9.99157,
+       48.4031
+      ],
+      [
+       9.99173,
+       48.40312
+      ],
+      [
+       9.99175,
+       48.40312
+      ],
+      [
+       9.99211,
+       48.40316
+      ]
+     ],
+     [
+      [
+       9.99599,
+       48.40359
+      ],
+      [
+       9.99585,
+       48.40356
+      ],
+      [
+       9.99584,
+       48.40356
+      ],
+      [
+       9.99563,
+       48.40354
+      ],
+      [
+       9.9954,
+       48.40352
+      ],
+      [
+       9.99506,
+       48.40348
+      ],
+      [
+       9.99495,
+       48.40347
+      ],
+      [
+       9.99475,
+       48.40345
+      ],
+      [
+       9.99412,
+       48.40338
+      ],
+      [
+       9.99353,
+       48.40331
+      ],
+      [
+       9.9934,
+       48.40329
+      ]
+     ]
+    ]
+   },
+   "targetPoint": [
+    9.99353,
+    48.40331
+   ],
+   "reviewStatus": "ok",
+   "approaches": [
+    {
+     "id": "demo-yellow-2-r1",
+     "source": "routing",
+     "status": "unverified",
+     "steps": [
+      {
+       "direction": "straight",
+       "label": "Keplerstraße",
+       "aliases": [],
+       "hint": "Karlstraße überqueren"
+      },
+      {
+       "direction": "left",
+       "label": "Schaffnerstraße",
+       "aliases": []
+      }
+     ],
+     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+    }
+   ]
+  },
+  {
+   "id": "demo-yellow-3",
+   "number": 3,
+   "category": "yellow",
+   "name": "Kornhausplatz",
+   "aliases": [],
+   "district": "Mitte",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       9.9946,
+       48.3999
+      ],
+      [
+       9.99447,
+       48.39988
+      ],
+      [
+       9.99449,
+       48.39985
+      ],
+      [
+       9.9945,
+       48.39982
+      ],
+      [
+       9.99451,
+       48.39964
+      ],
+      [
+       9.99452,
+       48.39959
+      ],
+      [
+       9.99464,
+       48.39956
+      ],
+      [
+       9.99497,
+       48.39957
+      ],
+      [
+       9.99508,
+       48.39957
+      ],
+      [
+       9.99513,
+       48.39958
+      ],
+      [
+       9.99515,
+       48.39959
+      ]
+     ],
+     [
+      [
+       9.99466,
+       48.40015
+      ],
+      [
+       9.99467,
+       48.4002
+      ],
+      [
+       9.99468,
+       48.40028
+      ],
+      [
+       9.99466,
+       48.4003
+      ],
+      [
+       9.99474,
+       48.4003
+      ],
+      [
+       9.99489,
+       48.4003
+      ],
+      [
+       9.99489,
+       48.40023
+      ],
+      [
+       9.99505,
+       48.40023
+      ],
+      [
+       9.99514,
+       48.40023
+      ],
+      [
+       9.99523,
+       48.40023
+      ],
+      [
+       9.99527,
+       48.40023
+      ],
+      [
+       9.99527,
+       48.40012
+      ],
+      [
+       9.99522,
+       48.40012
+      ],
+      [
+       9.99521,
+       48.39982
+      ],
+      [
+       9.99513,
+       48.39985
+      ],
+      [
+       9.9946,
+       48.39983
+      ],
+      [
+       9.9946,
+       48.3999
+      ],
+      [
+       9.99462,
+       48.39999
+      ],
+      [
+       9.99465,
+       48.4
+      ],
+      [
+       9.99471,
+       48.4
+      ],
+      [
+       9.99471,
+       48.40007
+      ],
+      [
+       9.99473,
+       48.40015
+      ],
+      [
+       9.99466,
+       48.40015
+      ]
+     ],
+     [
+      [
+       9.99513,
+       48.39985
+      ],
+      [
+       9.99526,
+       48.39964
+      ]
+     ]
+    ]
+   },
+   "targetPoint": [
+    9.99471,
+    48.4
+   ],
+   "reviewStatus": "ok",
+   "approaches": [
+    {
+     "id": "demo-yellow-3-r1",
+     "source": "routing",
+     "status": "unverified",
+     "steps": [
+      {
+       "direction": "straight",
+       "label": "Keplerstraße",
+       "aliases": [],
+       "hint": "Karlstraße überqueren"
+      },
+      {
+       "direction": "straight",
+       "label": "Hafenbad",
+       "aliases": []
+      },
+      {
+       "direction": "left",
+       "label": "Bärengasse",
+       "aliases": []
+      }
+     ],
+     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+    }
+   ]
+  },
+  {
+   "id": "demo-red-1",
+   "number": 1,
+   "category": "red",
+   "name": "Fischergasse",
+   "aliases": [],
+   "district": "Mitte",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       9.98884,
+       48.39648
+      ],
+      [
+       9.98884,
+       48.39639
+      ],
+      [
+       9.98886,
+       48.3963
+      ],
+      [
+       9.98889,
+       48.39621
+      ],
+      [
+       9.98894,
+       48.39607
+      ],
+      [
+       9.98896,
+       48.396
+      ],
+      [
+       9.98903,
+       48.39586
+      ],
+      [
+       9.98909,
+       48.39575
+      ],
+      [
+       9.98916,
+       48.39567
+      ],
+      [
+       9.98926,
+       48.39557
+      ],
+      [
+       9.9893,
+       48.39553
+      ],
+      [
+       9.98935,
+       48.39548
+      ],
+      [
+       9.98939,
+       48.39544
+      ],
+      [
+       9.98956,
+       48.39537
+      ],
+      [
+       9.98959,
+       48.39535
+      ],
+      [
+       9.98977,
+       48.39527
+      ],
+      [
+       9.99004,
+       48.39523
+      ],
+      [
+       9.99025,
+       48.39525
+      ],
+      [
+       9.9904,
+       48.39524
+      ],
+      [
+       9.99068,
+       48.39523
+      ],
+      [
+       9.9907,
+       48.39523
+      ],
+      [
+       9.99081,
+       48.39523
+      ],
+      [
+       9.99082,
+       48.39522
+      ],
+      [
+       9.99096,
+       48.39508
+      ],
+      [
+       9.99096,
+       48.39508
+      ]
+     ]
+    ]
+   },
+   "targetPoint": [
+    9.98956,
+    48.39537
+   ],
+   "reviewStatus": "ok",
+   "approaches": [
+    {
+     "id": "demo-red-1-r1",
+     "source": "routing",
+     "status": "unverified",
+     "steps": [
+      {
+       "direction": "right",
+       "label": "Karlstraße",
+       "aliases": [
+        "L 1079",
+        "L1079"
+       ]
+      },
+      {
+       "direction": "left",
+       "label": "Neutorstraße",
+       "aliases": []
+      },
+      {
+       "direction": "right",
+       "label": "Olgastraße",
+       "aliases": []
+      },
+      {
+       "direction": "straight",
+       "label": "Bahnhofplatz",
+       "aliases": []
+      },
+      {
+       "direction": "straight",
+       "label": "Friedrich-Ebert-Straße",
+       "aliases": []
+      },
+      {
+       "direction": "straight",
+       "label": "Neue Straße",
+       "aliases": []
+      },
+      {
+       "direction": "right",
+       "label": "Schwilmengasse",
+       "aliases": []
+      },
+      {
+       "direction": "right",
+       "label": "Fischergasse",
+       "aliases": []
+      }
+     ],
+     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+    }
+   ]
+  },
+  {
+   "id": "demo-red-2",
+   "number": 2,
+   "category": "red",
+   "name": "Schwörhausgasse",
+   "aliases": [],
+   "district": "Mitte",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       9.99129,
+       48.39577
+      ],
+      [
+       9.99125,
+       48.39576
+      ],
+      [
+       9.99121,
+       48.39575
+      ],
+      [
+       9.99108,
+       48.39575
+      ],
+      [
+       9.99087,
+       48.39576
+      ],
+      [
+       9.99063,
+       48.39577
+      ],
+      [
+       9.99051,
+       48.39579
+      ],
+      [
+       9.99035,
+       48.39584
+      ],
+      [
+       9.99025,
+       48.39587
+      ],
+      [
+       9.99017,
+       48.39589
+      ],
+      [
+       9.99011,
+       48.39592
+      ],
+      [
+       9.98998,
+       48.39603
+      ],
+      [
+       9.98986,
+       48.39617
+      ],
+      [
+       9.9898,
+       48.39626
+      ],
+      [
+       9.98977,
+       48.39635
+      ],
+      [
+       9.98972,
+       48.39648
+      ],
+      [
+       9.9897,
+       48.39659
+      ],
+      [
+       9.98968,
+       48.39672
+      ]
+     ],
+     [
+      [
+       9.99155,
+       48.39551
+      ],
+      [
+       9.99149,
+       48.39552
+      ],
+      [
+       9.9913,
+       48.39554
+      ],
+      [
+       9.9913,
+       48.39556
+      ],
+      [
+       9.99127,
+       48.39566
+      ],
+      [
+       9.99126,
+       48.39572
+      ],
+      [
+       9.99125,
+       48.39576
+      ]
+     ],
+     [
+      [
+       9.99114,
+       48.39554
+      ],
+      [
+       9.9913,
+       48.39554
+      ]
+     ]
+    ]
+   },
+   "targetPoint": [
+    9.99063,
+    48.39577
+   ],
+   "reviewStatus": "ok",
+   "approaches": [
+    {
+     "id": "demo-red-2-r1",
+     "source": "routing",
+     "status": "unverified",
+     "steps": [
+      {
+       "direction": "right",
+       "label": "Karlstraße",
+       "aliases": [
+        "L 1079",
+        "L1079"
+       ]
+      },
+      {
+       "direction": "left",
+       "label": "Neutorstraße",
+       "aliases": []
+      },
+      {
+       "direction": "right",
+       "label": "Olgastraße",
+       "aliases": []
+      },
+      {
+       "direction": "straight",
+       "label": "Bahnhofplatz",
+       "aliases": []
+      },
+      {
+       "direction": "straight",
+       "label": "Friedrich-Ebert-Straße",
+       "aliases": []
+      },
+      {
+       "direction": "straight",
+       "label": "Neue Straße",
+       "aliases": []
+      },
+      {
+       "direction": "right",
+       "label": "Sattlergasse",
+       "aliases": []
+      },
+      {
+       "direction": "left",
+       "label": "Weinhof",
+       "aliases": []
+      },
+      {
+       "direction": "right",
+       "label": "Schwörhausgasse",
+       "aliases": []
+      }
+     ],
+     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+    }
+   ]
+  },
+  {
+   "id": "demo-red-3",
+   "number": 3,
+   "category": "red",
+   "name": "Sedanstraße",
+   "aliases": [],
+   "district": "Weststadt",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       9.97464,
+       48.39056
+      ],
+      [
+       9.97459,
+       48.39057
+      ],
+      [
+       9.97421,
+       48.39061
+      ],
+      [
+       9.97386,
+       48.39065
+      ],
+      [
+       9.97336,
+       48.39071
+      ],
+      [
+       9.97308,
+       48.39074
+      ],
+      [
+       9.97263,
+       48.39078
+      ],
+      [
+       9.97155,
+       48.39086
+      ],
+      [
+       9.97074,
+       48.39093
+      ],
+      [
+       9.97029,
+       48.39096
+      ],
+      [
+       9.96982,
+       48.391
+      ],
+      [
+       9.96969,
+       48.39101
+      ],
+      [
+       9.96882,
+       48.39108
+      ],
+      [
+       9.96788,
+       48.39116
+      ],
+      [
+       9.96775,
+       48.39118
+      ],
+      [
+       9.96743,
+       48.39122
+      ],
+      [
+       9.96719,
+       48.39124
+      ],
+      [
+       9.96701,
+       48.39126
+      ],
+      [
+       9.96683,
+       48.39128
+      ],
+      [
+       9.96559,
+       48.39137
+      ],
+      [
+       9.96539,
+       48.39138
+      ],
+      [
+       9.9652,
+       48.39142
+      ],
+      [
+       9.96505,
+       48.39144
+      ],
+      [
+       9.96474,
+       48.39155
+      ],
+      [
+       9.96449,
+       48.39166
+      ],
+      [
+       9.96414,
+       48.39181
+      ],
+      [
+       9.96408,
+       48.39184
+      ],
+      [
+       9.96388,
+       48.39192
+      ],
+      [
+       9.96374,
+       48.39194
+      ],
+      [
+       9.96363,
+       48.39194
+      ],
+      [
+       9.96321,
+       48.39196
+      ],
+      [
+       9.96316,
+       48.39196
+      ],
+      [
+       9.96267,
+       48.39199
+      ],
+      [
+       9.96257,
+       48.39199
+      ],
+      [
+       9.96217,
+       48.39202
+      ],
+      [
+       9.96205,
+       48.39204
+      ],
+      [
+       9.96188,
+       48.39207
+      ],
+      [
+       9.96157,
+       48.39215
+      ],
+      [
+       9.96148,
+       48.39217
+      ],
+      [
+       9.96049,
+       48.39245
+      ]
+     ]
+    ]
+   },
+   "targetPoint": [
+    9.96683,
+    48.39128
+   ],
+   "reviewStatus": "ok",
+   "approaches": [
+    {
+     "id": "demo-red-3-r1",
+     "source": "routing",
+     "status": "unverified",
+     "steps": [
+      {
+       "direction": "right",
+       "label": "Karlstraße",
+       "aliases": [
+        "L 1079",
+        "L1079"
+       ]
+      },
+      {
+       "direction": "straight",
+       "label": "Ludwig-Erhard-Brücke",
+       "aliases": []
+      },
+      {
+       "direction": "right",
+       "label": "B28",
+       "aliases": [
+        "Blaubeurer Ring",
+        "B 28"
+       ],
+       "hint": "über Blaubeurer Ring"
+      },
+      {
+       "direction": "straight",
+       "label": "Hindenburgring",
+       "aliases": []
+      },
+      {
+       "direction": "straight",
+       "label": "Söflinger Straße",
+       "aliases": [],
+       "hint": "Kreisverkehr, 1. Ausfahrt"
+      },
+      {
+       "direction": "right",
+       "label": "Theodor-Heuss-Platz",
+       "aliases": []
+      },
+      {
+       "direction": "left",
+       "label": "Söflinger Straße",
+       "aliases": []
+      },
+      {
+       "direction": "left",
+       "label": "Moltkestraße",
+       "aliases": []
+      },
+      {
+       "direction": "right",
+       "label": "Sedanstraße",
+       "aliases": []
+      }
+     ],
+     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+    }
+   ]
+  },
+  {
+   "id": "demo-blue-1",
+   "number": 1,
+   "category": "blue",
+   "name": "Donaustadion",
+   "aliases": [],
+   "district": "Oststadt",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.00949,
+     48.40451
+    ]
+   },
+   "targetPoint": [
+    10.00949,
+    48.40451
+   ],
+   "reviewStatus": "ok",
+   "approaches": [
+    {
+     "id": "demo-blue-1-r1",
+     "source": "routing",
+     "status": "unverified",
+     "steps": [
+      {
+       "direction": "left",
+       "label": "Karlstraße",
+       "aliases": [
+        "L 1079",
+        "L1079"
+       ]
+      },
+      {
+       "direction": "right",
+       "label": "Ostplatz",
+       "aliases": [
+        "L 2021",
+        "L2021"
+       ]
+      },
+      {
+       "direction": "left",
+       "label": "Staufenring",
+       "aliases": []
+      },
+      {
+       "direction": "left",
+       "label": "Wielandstraße",
+       "aliases": [
+        "K 9913",
+        "K9913"
+       ]
+      },
+      {
+       "direction": "right",
+       "label": "Talfinger Straße",
+       "aliases": []
+      },
+      {
+       "direction": "left",
+       "label": "Stadionstraße",
+       "aliases": []
+      }
+     ],
+     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+    }
+   ]
+  },
+  {
+   "id": "demo-blue-2",
+   "number": 2,
+   "category": "blue",
+   "name": "Stadthaus",
+   "aliases": [],
+   "district": "Mitte",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.99091,
+     48.398
+    ]
+   },
+   "targetPoint": [
+    9.99091,
+    48.398
+   ],
+   "reviewStatus": "ok",
+   "approaches": [
+    {
+     "id": "demo-blue-2-r1",
+     "source": "routing",
+     "status": "unverified",
+     "steps": [
+      {
+       "direction": "right",
+       "label": "Karlstraße",
+       "aliases": [
+        "L 1079",
+        "L1079"
+       ]
+      },
+      {
+       "direction": "left",
+       "label": "Neutorstraße",
+       "aliases": []
+      },
+      {
+       "direction": "right",
+       "label": "Olgastraße",
+       "aliases": []
+      },
+      {
+       "direction": "straight",
+       "label": "Bahnhofplatz",
+       "aliases": []
+      },
+      {
+       "direction": "straight",
+       "label": "Friedrich-Ebert-Straße",
+       "aliases": []
+      },
+      {
+       "direction": "straight",
+       "label": "Neue Straße",
+       "aliases": []
+      },
+      {
+       "direction": "right",
+       "label": "Köpfingergasse",
+       "aliases": []
+      }
+     ],
+     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+    }
+   ]
+  }
+ ]
+}
