@@ -1,11 +1,33 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { parseArgs } from "node:util";
 import { FetchSource, PMTiles } from "pmtiles";
 import { layers, namedFlavor } from "@protomaps/basemaps";
+import { catalogBounds, padBounds } from "../src/lib/catalogBounds.ts";
 
-const USER_AGENT = "ortskunde-trainer/0.1 (Offline-Kartenausschnitt)";
+const USER_AGENT = "ortskunde-trainer/0.1 (offline map extract)";
 const TARGET_DIR = "public/offline-map";
-const BOUNDS = { west: 9.85, south: 48.33, east: 10.08, north: 48.47 };
+const DEFAULT_CATALOG = "src/data/demo-catalog.json";
+const PADDING_KM = 2;
+
+async function requestedArea() {
+  const { values } = parseArgs({ options: { catalog: { type: "string" }, bounds: { type: "string" }, label: { type: "string" } } });
+  if (values.bounds) {
+    const box = values.bounds.split(",").map(Number);
+    if (box.length !== 4 || box.some(Number.isNaN)) throw new Error("--bounds expects west,south,east,north");
+    return { box, label: values.label ?? values.bounds };
+  }
+  const catalog = JSON.parse(await readFile(values.catalog ?? DEFAULT_CATALOG, "utf8"));
+  const box = catalogBounds(catalog);
+  if (!box) throw new Error("The catalog contains no coordinates.");
+  return { box: padBounds(box, PADDING_KM), label: values.label ?? catalog.name };
+}
+
+const area = await requestedArea();
+const [west, south, east, north] = area.box;
+const BOUNDS = { west, south, east, north };
+console.log(`Area "${area.label}": ${area.box.map((v) => v.toFixed(4)).join(", ")}`);
+await rm(TARGET_DIR, { recursive: true, force: true });
 const MAXZOOM = 15;
 const FONTS = ["Noto Sans Regular", "Noto Sans Medium", "Noto Sans Italic"];
 const REGIONS = ["0-255", "256-511", "8192-8447"];
@@ -31,7 +53,7 @@ function tile(lon, lat, z) {
 
 const builds = JSON.parse((await fetchData("https://build-metadata.protomaps.dev/builds.json")).toString());
 const build = builds.at(-1).key;
-console.log(`Protomaps-Build ${build}`);
+console.log(`Protomaps build ${build}`);
 const pm = new PMTiles(new FetchSource(`https://build.protomaps.com/${build}`, new Headers({ "User-Agent": USER_AGENT })));
 
 const tasks = [];
@@ -95,5 +117,8 @@ const style = {
 };
 await writeFile(path.join(TARGET_DIR, "style.json"), JSON.stringify(style));
 list.push("/offline-map/style.json");
-await writeFile(path.join(TARGET_DIR, "files.json"), JSON.stringify({ build, files: list.sort() }));
+await writeFile(
+  path.join(TARGET_DIR, "files.json"),
+  JSON.stringify({ build, region: { label: area.label, bounds: area.box }, bytes, files: list.sort() }),
+);
 console.log(`done: ${list.length} files, tiles ${(bytes / 1e6).toFixed(1)} MB`);
