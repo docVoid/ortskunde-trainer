@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { Check, X } from "lucide-react";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useAppData } from "@/components/AppData";
 import { Button, ButtonLink, Feedback } from "@/components/Controls";
 import { CategoryBadge } from "@/components/Category";
 import { DirectionPicker } from "@/components/DirectionPicker";
 import { StatusBadge } from "@/components/StepList";
-import { Checkmark, Cross } from "@/components/Icons";
 import { nameMatches } from "@/lib/names";
 import { DIRECTION_LABEL, type Approach, type Entry, type Direction } from "@/lib/schema";
 import { answerOptions, buildRound } from "@/lib/exercises";
@@ -174,10 +174,10 @@ function DriveSession({
               <DirectionPicker value={approach.steps[n].direction} size="small" withArrows={false} ariaLabel={`Schritt ${n + 1}`} />
               <span className="flex-1">{approach.steps[n].label}</span>
               {s.ok ? (
-                <Checkmark className="w-5 h-5 text-ok" />
+                <Check aria-hidden className="w-5 h-5 text-ok" />
               ) : (
                 <span className="inline-flex items-center gap-1 text-[14px] text-accent">
-                  <Cross className="w-4 h-4" /> Lösung
+                  <X aria-hidden className="w-4 h-4" /> Lösung
                 </span>
               )}
               {s.ok && s.hintLevel > HINT_LEVEL.none && <span className="text-[13px] text-muted">mit Hilfe</span>}

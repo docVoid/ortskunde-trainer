@@ -1,8 +1,11 @@
 "use client";
 
 import { useRef } from "react";
+import { X } from "lucide-react";
 import { DIRECTION_LABEL, DIRECTIONS, type Direction } from "@/lib/schema";
-import { Cross, Arrow } from "./Icons";
+import { Arrow } from "./Icons";
+
+const CROSS_STROKE_WIDTH = 2.5;
 
 interface Props {
   value: Direction | null;
@@ -68,7 +71,7 @@ export function DirectionPicker({ value, onChange, solution, size = "large", ari
                 isSolution ? "bg-ok/15" : ""
               } ${readOnly ? "cursor-default" : "hover:bg-ink/5 cursor-pointer"} disabled:opacity-100`}
             >
-              {chosen && <Cross className={`${size === "large" ? "w-8 h-8" : "w-5 h-5"} ${wrong ? "text-accent" : "text-cat-blue"}`} />}
+              {chosen && <X aria-hidden strokeWidth={CROSS_STROKE_WIDTH} className={`${size === "large" ? "w-8 h-8" : "w-5 h-5"} ${wrong ? "text-accent" : "text-cat-blue"}`} />}
               {!chosen && isSolution && <span className="sr-only">richtig wäre {DIRECTION_LABEL[r]}</span>}
             </button>
           );

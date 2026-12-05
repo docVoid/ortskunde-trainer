@@ -1,12 +1,12 @@
 "use client";
 
+import { Check, X } from "lucide-react";
 import { useMemo } from "react";
 import { useAppData } from "@/components/AppData";
 import { Button, ButtonLink, ToggleButton } from "@/components/Controls";
 import { CategoryBadge } from "@/components/Category";
 import { DirectionPicker } from "@/components/DirectionPicker";
 import { StatusBadge } from "@/components/StepList";
-import { Checkmark, Cross } from "@/components/Icons";
 import { filledRows, gradeTask, evaluateExam, type TaskResult, type Row } from "@/lib/grading";
 import { MS_PER_MINUTE, type RunningExam } from "@/lib/exam";
 import type { Entry } from "@/lib/schema";
@@ -102,11 +102,11 @@ export function Evaluation({ exam: p, update, created }: Props) {
                 </span>
                 {fulfilled ? (
                   <span className="inline-flex items-center gap-1 text-ok">
-                    <Checkmark className="w-5 h-5" /> erfüllt
+                    <Check aria-hidden className="w-5 h-5" /> erfüllt
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1 text-accent">
-                    <Cross className="w-4 h-4" /> nicht erfüllt
+                    <X aria-hidden className="w-4 h-4" /> nicht erfüllt
                   </span>
                 )}
               </summary>
@@ -178,7 +178,7 @@ function TaskDetail({
                 <li key={n} className="flex items-center gap-2 py-1.5 border-b border-rule">
                   <DirectionPicker value={z.direction} size="small" withArrows={false} ariaLabel={`Deine Zeile ${n + 1}`} />
                   <span className={`flex-1 ${matched.has(n) ? "" : "text-muted"}`}>{z.text}</span>
-                  {matched.has(n) && <Checkmark className="w-4 h-4 text-ok" />}
+                  {matched.has(n) && <Check aria-hidden className="w-4 h-4 text-ok" />}
                 </li>
               ))}
             </ol>
@@ -204,7 +204,7 @@ function TaskDetail({
                   ) : v.directionMatches === false ? (
                     <span className="text-[13px] text-warn">Richtung</span>
                   ) : (
-                    <Checkmark className="w-4 h-4 text-ok" />
+                    <Check aria-hidden className="w-4 h-4 text-ok" />
                   )}
                 </li>
               ))}
