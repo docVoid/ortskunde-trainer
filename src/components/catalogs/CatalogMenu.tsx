@@ -8,13 +8,7 @@ import type { StoredCatalog } from "@/lib/catalogLibrary";
 import { useCatalogs } from "./CatalogProvider";
 
 const ICON_STROKE_WIDTH = 1.7;
-const MENU_LINK_CLASS = "block px-4 py-3 hover:bg-ink/5";
-
-const CATALOG_LINKS = [
-  { href: "/katalog/", label: "Kataloge verwalten" },
-  { href: "/kataloge/", label: "Öffentliche Kataloge" },
-  { href: "/freischalten/", label: "Mit Kennung und Code freischalten" },
-];
+const MANAGE_CATALOGS_HREF = "/katalog/";
 
 function entryCountLabel(stored: StoredCatalog): string {
   const count = stored.catalog.entries.length;
@@ -111,13 +105,9 @@ export function CatalogMenu() {
         <div id={panelId} className="absolute right-4 top-full w-[min(22rem,calc(100vw-2rem))] border border-rule bg-paper shadow-lg">
           <p className="px-4 pt-3 pb-1 text-[13px] uppercase tracking-wide text-muted">Katalog wählen</p>
           <CatalogSwitchList catalogs={catalogs} activeKey={active.key} onSelect={select} />
-          <nav aria-label="Kataloge" className="border-t border-rule text-[15px]">
-            {CATALOG_LINKS.map(({ href, label }) => (
-              <Link key={href} href={href} onClick={close} className={MENU_LINK_CLASS}>
-                {label}
-              </Link>
-            ))}
-          </nav>
+          <Link href={MANAGE_CATALOGS_HREF} onClick={close} className="block border-t border-rule px-4 py-3 text-[15px] hover:bg-ink/5">
+            Kataloge verwalten
+          </Link>
         </div>
       )}
     </div>
