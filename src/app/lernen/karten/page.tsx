@@ -7,7 +7,7 @@ import { useAppData } from "@/components/AppData";
 import { ProgressBar, Button, ButtonLink, Feedback } from "@/components/Controls";
 import { MapView } from "@/components/MapView";
 import { CategoryBadge } from "@/components/Category";
-import { distanceTo, rateHit } from "@/lib/geo";
+import { rateGuess, type GuessResult, type HitRating } from "@/lib/geo";
 import type { Exercise } from "@/lib/leitner";
 import { nameMatches } from "@/lib/names";
 import type { Entry, LngLat } from "@/lib/schema";
@@ -109,7 +109,7 @@ function Session() {
         <ProgressBar value={index} max={deck.length} label="Fortschritt der Runde" />
       </div>
       <div className="mt-4">
-        {exercise === "where" && <WhereIsIt key={e.id} {...props} />}
+        {exercise === "where" && <WhereIsIt key={e.id} {...props} allItems={catalog.entries} />}
         {exercise === "name" && <WhatsTheName key={e.id} {...props} />}
         {exercise === "district" && <WhichDistrict key={e.id} {...props} allItems={catalog.entries} />}
       </div>
@@ -166,8 +166,6 @@ function CheckOrGiveUp({
 
 const ULM_VIEW = { center: [9.985, 48.4] as LngLat, zoom: 12 };
 
-type HitRating = ReturnType<typeof rateHit>;
-
 const HIT_FEEDBACK: Record<HitRating, { kind: "correct" | "near" | "wrong"; text: string }> = {
   hit: { kind: "correct", text: "Richtig." },
   near: { kind: "near", text: "Knapp daneben." },
@@ -178,16 +176,21 @@ function formatDistance(meters: number): string {
   return meters < 1000 ? `${Math.round(meters / 10) * 10} m` : `${(meters / 1000).toFixed(1)} km`;
 }
 
-function WhereIsIt({ entry: e, onResult, onContinue, blind }: QuestionProps) {
+function guessFeedbackText(result: GuessResult): string {
+  const closer = result.closerEntryName ? ` Näher liegt ${result.closerEntryName}.` : "";
+  const distance = Number.isFinite(result.meters) ? ` Abstand etwa ${formatDistance(result.meters)}.` : "";
+  return `${HIT_FEEDBACK[result.rating].text}${closer}${distance}`;
+}
+
+function WhereIsIt({ entry: e, onResult, onContinue, blind, allItems }: QuestionProps & { allItems: Entry[] }) {
   const [guess, setGuess] = useState<LngLat | null>(null);
-  const [checked, setChecked] = useState<null | { m: number; rating: HitRating }>(null);
+  const [checked, setChecked] = useState<GuessResult | null>(null);
 
   const check = () => {
     if (!guess || !e.geometry) return;
-    const m = distanceTo(guess, e.geometry);
-    const rating = rateHit(m);
-    setChecked({ m, rating });
-    onResult(rating === "hit");
+    const result = rateGuess(guess, e, allItems);
+    setChecked(result);
+    onResult(result.rating === "hit");
   };
 
   return (
@@ -212,7 +215,7 @@ function WhereIsIt({ entry: e, onResult, onContinue, blind }: QuestionProps) {
         {checked ? (
           <>
             <Feedback kind={HIT_FEEDBACK[checked.rating].kind}>
-              {HIT_FEEDBACK[checked.rating].text} Abstand etwa {formatDistance(checked.m)}.
+              {guessFeedbackText(checked)}
             </Feedback>
             <ContinueButton onContinue={onContinue} />
           </>
@@ -221,7 +224,7 @@ function WhereIsIt({ entry: e, onResult, onContinue, blind }: QuestionProps) {
             canCheck={!!guess}
             onCheck={check}
             onGiveUp={() => {
-              setChecked({ m: Infinity, rating: "miss" });
+              setChecked({ meters: Infinity, rating: "miss" });
               onResult(false);
             }}
           />

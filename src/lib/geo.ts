@@ -1,5 +1,5 @@
 import { boundingBox, geometryPoints } from "./catalogBounds";
-import type { Geometry, LngLat } from "./schema";
+import type { Entry, Geometry, LngLat } from "./schema";
 
 const EARTH_RADIUS = 6_371_000;
 const RAD = Math.PI / 180;
@@ -38,11 +38,51 @@ export function bounds(gs: Geometry[]): [LngLat, LngLat] | null {
   return box ? [[box[0], box[1]], [box[2], box[3]]] : null;
 }
 
-const HIT_RADIUS_METERS = 150;
-const NEAR_MISS_RADIUS_METERS = 400;
+export type HitRating = "hit" | "near" | "miss";
 
-export function rateHit(m: number): "hit" | "near" | "miss" {
-  if (m <= HIT_RADIUS_METERS) return "hit";
-  if (m <= NEAR_MISS_RADIUS_METERS) return "near";
+interface HitRadii {
+  hit: number;
+  nearMiss: number;
+}
+
+const STREET_RADII: HitRadii = { hit: 60, nearMiss: 150 };
+const POINT_RADII: HitRadii = { hit: 150, nearMiss: 400 };
+
+export interface GuessResult {
+  rating: HitRating;
+  meters: number;
+  closerEntryName?: string;
+}
+
+function radiiFor(g: Geometry): HitRadii {
+  return g.type === "Point" ? POINT_RADII : STREET_RADII;
+}
+
+function isSameKind(a: Geometry, b: Geometry): boolean {
+  return (a.type === "Point") === (b.type === "Point");
+}
+
+function nearestOtherEntry(guess: LngLat, target: Entry, entries: Entry[]): { name: string; meters: number } | null {
+  let nearest: { name: string; meters: number } | null = null;
+  for (const other of entries) {
+    if (other.id === target.id || !other.geometry || !target.geometry || !isSameKind(other.geometry, target.geometry)) continue;
+    const meters = distanceTo(guess, other.geometry);
+    if (!nearest || meters < nearest.meters) nearest = { name: other.name, meters };
+  }
+  return nearest;
+}
+
+export function rateHit(meters: number, radii: HitRadii = STREET_RADII, closerEntryExists = false): HitRating {
+  if (meters <= radii.hit && !closerEntryExists) return "hit";
+  if (meters <= radii.nearMiss) return "near";
   return "miss";
+}
+
+export function rateGuess(guess: LngLat, target: Entry, entries: Entry[]): GuessResult {
+  if (!target.geometry) return { rating: "miss", meters: Infinity };
+  const meters = distanceTo(guess, target.geometry);
+  const nearest = nearestOtherEntry(guess, target, entries);
+  const closer = nearest && nearest.meters < meters ? nearest : null;
+  const rating = rateHit(meters, radiiFor(target.geometry), !!closer);
+  return { rating, meters, ...(closer && rating !== "hit" ? { closerEntryName: closer.name } : {}) };
 }

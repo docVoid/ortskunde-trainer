@@ -27,7 +27,9 @@ function UnlockForm() {
     const normalizedSlug = slug.trim().toLowerCase();
     const stored = await submit(async () => {
       const unlocked = await unlockCatalog(normalizedSlug, memberCode);
-      return unlocked.ok ? loadSubscription(normalizedSlug, unlocked.data.accessToken) : unlocked;
+      return unlocked.ok
+        ? loadSubscription(normalizedSlug, unlocked.data.accessToken)
+        : unlocked;
     });
     if (stored) setPreview(stored);
   };
@@ -44,18 +46,25 @@ function UnlockForm() {
     <div>
       <h1 className="heading text-3xl">Katalog freischalten</h1>
       <p className="mt-1 text-[15px]">
-        Kennung und Mitglieder-Code bekommst du von deiner Organisation. Der Katalog wird danach auf diesem Gerät gespeichert
-        und bei Verbindung automatisch auf neue Versionen geprüft.
+        Kennung und Mitglieder-Code bekommst du von deiner Organisation. Der
+        Katalog wird danach auf diesem Gerät gespeichert und bei Verbindung
+        automatisch auf neue Versionen geprüft.
       </p>
       <form onSubmit={unlock} className="mt-4 space-y-4 max-w-md">
-        <TextField label="Kennung" value={slug} onValueChange={setSlug} autoCapitalize="none" autoComplete="off" required />
+        <TextField
+          label="Kennung"
+          value={slug}
+          onValueChange={setSlug}
+          autoCapitalize="none"
+          autoComplete="off"
+          required
+        />
         <TextField
           label="Mitglieder-Code"
           value={memberCode}
           onValueChange={setMemberCode}
           autoCapitalize="characters"
           autoComplete="off"
-          hint="Groß- und Kleinschreibung sowie Bindestriche sind egal."
           required
         />
         <Button kind="primary" type="submit" disabled={busy}>
