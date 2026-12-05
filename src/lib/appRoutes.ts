@@ -12,4 +12,6 @@ export const OFFLINE_ROUTES = [
   "/lernen/fahrt/",
   "/lernen/karten/",
   "/pruefung/",
+  "/impressum/",
+  "/datenschutz/",
 ] as const;

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAppData } from "./AppData";
 import { CatalogUpdateBanner } from "./catalogs/CatalogUpdateBanner";
+import { SiteFooter } from "./SiteFooter";
 
 const ICON_PROPS = {
   viewBox: "0 0 24 24",
@@ -67,7 +68,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-dvh flex flex-col">
-      <a href="#inhalt" className="sr-only focus:not-sr-only focus:absolute focus:p-2 focus:bg-surface">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:p-2 focus:bg-surface">
         Zum Inhalt springen
       </a>
       <header className="border-b border-rule bg-paper sticky top-0 z-20" style={{ paddingTop: "env(safe-area-inset-top)" }}>
@@ -89,6 +90,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <main id="main-content" className="flex-1 w-full max-w-3xl mx-auto px-4 pt-4 pb-28">
         <CatalogUpdateBanner />
         {children}
+        <SiteFooter />
       </main>
 
       <nav
