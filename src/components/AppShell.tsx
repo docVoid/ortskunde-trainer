@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ChartColumn, ClipboardList, Layers, Search, Settings } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useAppData } from "./AppData";
+import { CatalogMenu } from "./catalogs/CatalogMenu";
 import { CatalogUpdateBanner } from "./catalogs/CatalogUpdateBanner";
 import { SiteFooter } from "./SiteFooter";
 
@@ -24,7 +24,6 @@ const NAV = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const path = usePathname() || "/";
-  const { catalog } = useAppData();
 
   return (
     <div className="min-h-dvh flex flex-col">
@@ -32,19 +31,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         Zum Inhalt springen
       </a>
       <header className="border-b border-rule bg-paper sticky top-0 z-20" style={{ paddingTop: "env(safe-area-inset-top)" }}>
-        <div className="max-w-3xl mx-auto px-4 h-12 flex items-center justify-between gap-3">
-          <Link href="/" className="heading text-xl tracking-tight">
+        <div className="relative max-w-3xl mx-auto px-4 h-12 flex items-center justify-between gap-3">
+          <Link href="/" className="heading text-xl tracking-tight whitespace-nowrap">
             Ortskunde-Trainer
           </Link>
-          <div className="flex items-center gap-1 min-w-0">
-            <Link
-              href="/katalog/"
-              className={`text-[15px] truncate underline-offset-4 hover:underline ${path.startsWith("/katalog") ? "underline" : ""}`}
-              title="Kataloge wechseln, erstellen und weitergeben"
-            >
-              <span className="text-muted">Katalog: </span>
-              {catalog.demo ? <span className="text-warn">Demo</span> : catalog.name}
-            </Link>
+          <div className="flex items-center min-w-0">
+            <CatalogMenu />
             <Link
               href="/einstellungen/"
               aria-label="Einstellungen"

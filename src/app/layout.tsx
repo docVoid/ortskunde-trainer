@@ -11,6 +11,7 @@ import { BASEMAP_ORIGIN } from "@/lib/mapStyle";
 import { AppDataProvider } from "@/components/AppData";
 import { AppShell } from "@/components/AppShell";
 import { CatalogProvider } from "@/components/catalogs/CatalogProvider";
+import { InstallPromptListener } from "@/components/InstallPromptListener";
 import { RegisterServiceWorker } from "@/components/RegisterServiceWorker";
 
 export const metadata: Metadata = {
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <AppDataProvider>
             <AppShell>{children}</AppShell>
             <RegisterServiceWorker />
+            <InstallPromptListener />
           </AppDataProvider>
         </CatalogProvider>
       </body>
