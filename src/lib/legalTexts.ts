@@ -114,7 +114,7 @@ export const PRIVACY: LegalDocument = {
       blocks: [
         {
           kind: "paragraph",
-          text: "Wer einen Katalog online anlegt, speichert ihn in einer Postgres-Datenbank des Dienstleisters Neon, Inc. (USA). Die Datenbank liegt in einem Rechenzentrum in Frankfurt am Main. Gespeichert werden:",
+          text: "Wer einen Katalog online anlegt, speichert ihn in einer Postgres-Datenbank des Dienstleisters Neon, LLC, einem Unternehmen der Databricks, Inc., 160 Spear Street, Suite 1300, San Francisco, CA 94105, USA. Vertragspartner für den Dienst ist Databricks, Inc. Die Datenbank liegt in einem Rechenzentrum in Frankfurt am Main. Gespeichert werden:",
         },
         {
           kind: "list",
@@ -127,7 +127,7 @@ export const PRIVACY: LegalDocument = {
         },
         {
           kind: "paragraph",
-          text: "Rechtsgrundlage ist die Bereitstellung der von dir genutzten Funktion (Art. 6 Abs. 1 Satz 1 lit. b DSGVO), für den Schutz vor Missbrauch das berechtigte Interesse an einem sicheren Angebot (lit. f). Neon verarbeitet die Daten als Auftragsverarbeiter (Art. 28 DSGVO). Datenschutzhinweise des Anbieters: [neon.com/privacy-policy](https://neon.com/privacy-policy).",
+          text: "Rechtsgrundlage ist die Bereitstellung der von dir genutzten Funktion (Art. 6 Abs. 1 Satz 1 lit. b DSGVO), für den Schutz vor Missbrauch das berechtigte Interesse an einem sicheren Angebot (lit. f). Neon bzw. Databricks verarbeitet die Daten als Auftragsverarbeiter (Art. 28 DSGVO). Datenschutzhinweise des Anbieters: [databricks.com/legal/privacynotice](https://www.databricks.com/legal/privacynotice).",
         },
       ],
     },
@@ -189,7 +189,7 @@ export const PRIVACY: LegalDocument = {
       blocks: [
         {
           kind: "paragraph",
-          text: "Vercel und Neon haben ihren Sitz in den USA. Eine Übermittlung erfolgt auf Grundlage des Angemessenheitsbeschlusses der EU-Kommission zum EU-US Data Privacy Framework vom 10. Juli 2023, soweit die Anbieter dort zertifiziert sind ([dataprivacyframework.gov](https://www.dataprivacyframework.gov/)), und ergänzend auf Grundlage von Standardvertragsklauseln (Art. 46 DSGVO).",
+          text: "Vercel und Neon (Databricks) haben ihren Sitz in den USA. Eine Übermittlung erfolgt auf Grundlage des Angemessenheitsbeschlusses der EU-Kommission zum EU-US Data Privacy Framework vom 10. Juli 2023, soweit die Anbieter dort zertifiziert sind ([dataprivacyframework.gov](https://www.dataprivacyframework.gov/)), und ergänzend auf Grundlage von Standardvertragsklauseln (Art. 46 DSGVO).",
         },
       ],
     },
