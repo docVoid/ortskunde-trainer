@@ -127,7 +127,7 @@ export const PRIVACY: LegalDocument = {
         },
         {
           kind: "paragraph",
-          text: "Rechtsgrundlage ist die Bereitstellung der von dir genutzten Funktion (Art. 6 Abs. 1 Satz 1 lit. b DSGVO), für den Schutz vor Missbrauch das berechtigte Interesse an einem sicheren Angebot (lit. f). Neon bzw. Databricks verarbeitet die Daten als Auftragsverarbeiter (Art. 28 DSGVO). Datenschutzhinweise des Anbieters: [databricks.com/legal/privacynotice](https://www.databricks.com/legal/privacynotice).",
+          text: "Rechtsgrundlage ist die Bereitstellung der von dir genutzten Funktion (Art. 6 Abs. 1 Satz 1 lit. b DSGVO), für den Schutz vor Missbrauch das berechtigte Interesse an einem sicheren Angebot (lit. f). Neon wird als technischer Dienstleister für den Betrieb der Datenbank eingesetzt. Die Nutzung richtet sich nach den Vertragsbedingungen von Databricks. Datenschutzhinweise des Anbieters: [databricks.com/legal/privacynotice](https://www.databricks.com/legal/privacynotice).",
         },
       ],
     },
@@ -137,7 +137,7 @@ export const PRIVACY: LegalDocument = {
       blocks: [
         {
           kind: "paragraph",
-          text: "Bei bestehender Verbindung lädt dein Browser Kartenstil, Kacheln, Symbole und Schriften der Karte direkt von basemap.de Web Vektor (Server sgx.geodatenzentrum.de) des Bundesamts für Kartographie und Geodäsie (BKG), Richard-Strauss-Allee 11, 60598 Frankfurt am Main. Dabei erhält das BKG deine IP-Adresse und die technischen Angaben deines Browsers. Ohne Verbindung oder wenn basemap.de nicht erreichbar ist, nutzt die App den eigenen Kartenausschnitt von unserem Server.",
+          text: "Bei bestehender Verbindung lädt dein Browser Kartenstil, Kacheln, Symbole und Schriften der Karte direkt von basemap.de Web Vektor (Server sgx.geodatenzentrum.de) des Bundesamts für Kartographie und Geodäsie (BKG), Richard-Strauss-Allee 11, 60598 Frankfurt am Main. Dabei erhält das BKG deine IP-Adresse und die technischen Angaben deines Browsers. Ohne Verbindung oder wenn basemap.de nicht erreichbar ist, nutzt die App einen auf dem Gerät gespeicherten Offline-Kartenausschnitt, sofern einer vorhanden ist.",
         },
         {
           kind: "paragraph",
@@ -189,7 +189,7 @@ export const PRIVACY: LegalDocument = {
       blocks: [
         {
           kind: "paragraph",
-          text: "Vercel und Neon (Databricks) haben ihren Sitz in den USA. Eine Übermittlung erfolgt auf Grundlage des Angemessenheitsbeschlusses der EU-Kommission zum EU-US Data Privacy Framework vom 10. Juli 2023, soweit die Anbieter dort zertifiziert sind ([dataprivacyframework.gov](https://www.dataprivacyframework.gov/)), und ergänzend auf Grundlage von Standardvertragsklauseln (Art. 46 DSGVO).",
+          text: "Vercel und Neon (Databricks) haben ihren Sitz in den USA. Eine Übermittlung erfolgt auf Grundlage des Angemessenheitsbeschlusses der EU-Kommission zum EU-US Data Privacy Framework vom 10. Juli 2023 ([dataprivacyframework.gov](https://www.dataprivacyframework.gov/)). Databricks, Inc. und Neon, LLC sind danach zertifiziert. Für Vercel gilt das, soweit Vercel dort zertifiziert ist. Ergänzend vereinbart Vercel mit seinen Kunden Standardvertragsklauseln (Art. 46 DSGVO).",
         },
       ],
     },
