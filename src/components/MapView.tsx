@@ -118,9 +118,8 @@ export function MapView({
     let map: MlMap | undefined;
     let timeout: ReturnType<typeof setTimeout> | undefined;
     (async () => {
-      const ml = await import("maplibre-gl");
+      const [ml, source] = await Promise.all([import("maplibre-gl"), mapSource(forceOffline)]);
       ml.setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
-      const source = await mapSource(forceOffline);
       if (cancelled || !container.current) return;
       if (!source) {
         setError("Die Karte ist offline nicht verfügbar. Mit Internetverbindung wird sie wieder angezeigt.");
@@ -131,7 +130,7 @@ export function MapView({
         style: source.style as string | StyleSpecification,
         center: view?.center ?? start ?? GERMANY_CENTER,
         zoom: view?.zoom ?? (start ? START_ZOOM : OVERVIEW_ZOOM),
-        attributionControl: { compact: false, customAttribution: attribution(source.kind) },
+        attributionControl: { compact: true, customAttribution: attribution(source.kind) },
         dragRotate: false,
         pitchWithRotate: false,
         touchPitch: false,
@@ -202,6 +201,11 @@ export function MapView({
   return (
     <div className={`relative ${heightClass} w-full border border-rule bg-surface`}>
       <div ref={container} style={MAP_FILLS_FRAME} role="region" aria-label={ariaLabel} />
+      {!ready && !error && (
+        <div className="absolute inset-0 flex items-center justify-center text-[15px] text-muted pointer-events-none" role="status">
+          Karte wird geladen …
+        </div>
+      )}
       {error && (
         <div className="absolute inset-x-0 top-0 m-2 p-2 bg-surface border border-rule text-[15px] flex flex-wrap items-center gap-x-3" role="status">
           <span>{error}</span>

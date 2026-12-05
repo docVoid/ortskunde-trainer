@@ -104,3 +104,12 @@ body {
   font-family: var(--font-sans);
   font-size: 11px;
 }
+
+.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.maplibregl-ctrl-attrib a {
+  color: inherit;
+}

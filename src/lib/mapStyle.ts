@@ -1,7 +1,8 @@
 import type { StyleSpecification } from "maplibre-gl";
 import type { BoundingBox } from "./catalogBounds";
 
-export const BASEMAP_STYLE = "https://sgx.geodatenzentrum.de/gdz_basemapde_vektor/styles/bm_web_col.json";
+export const BASEMAP_ORIGIN = "https://sgx.geodatenzentrum.de";
+export const BASEMAP_STYLE = `${BASEMAP_ORIGIN}/gdz_basemapde_vektor/styles/bm_web_col.json`;
 export const OFFLINE_STYLE = "/offline-map/style.json";
 export const OFFLINE_FILES = "/offline-map/files.json";
 export const OFFLINE_CACHE = "offline-map";
@@ -9,14 +10,9 @@ export const OFFLINE_CACHE = "offline-map";
 export type MapSourceKind = "basemap" | "offline";
 
 export function attribution(kind: MapSourceKind): string {
-  const year = new Date().getFullYear();
   const osm = '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL)';
   if (kind === "basemap") {
-    return (
-      `© GeoBasis-DE / <a href="https://www.bkg.bund.de" target="_blank" rel="noopener">BKG</a> (${year}) ` +
-      '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, ' +
-      `Darstellung verändert (Beschriftungen teils ausgeblendet) · Hervorhebungen: ${osm}`
-    );
+    return `<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, verändert · ${osm}`;
   }
   return `Offline-Karte: ${osm}, aufbereitet mit <a href="https://protomaps.com" target="_blank" rel="noopener">Protomaps</a>`;
 }

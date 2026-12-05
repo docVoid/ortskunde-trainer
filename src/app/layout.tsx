@@ -6,6 +6,8 @@ import "@fontsource/barlow-condensed/500.css";
 import "@fontsource/barlow-condensed/600.css";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
+import { preconnect } from "react-dom";
+import { BASEMAP_ORIGIN } from "@/lib/mapStyle";
 import { AppDataProvider } from "@/components/AppData";
 import { AppShell } from "@/components/AppShell";
 import { CatalogProvider } from "@/components/catalogs/CatalogProvider";
@@ -39,6 +41,7 @@ const themeScript = `try{var t=localStorage.getItem("theme")||"system";var d=t==
 const unregisterOldServiceWorkersInDev = `if("serviceWorker"in navigator){navigator.serviceWorker.getRegistrations().then(function(r){if(!r.length)return;Promise.all(r.map(function(a){return a.unregister()})).then(function(){return caches.keys()}).then(function(k){return Promise.all(k.filter(function(n){return n.indexOf("app-")===0}).map(function(n){return caches.delete(n)}))}).then(function(){if(navigator.serviceWorker.controller)location.reload()})})}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  preconnect(BASEMAP_ORIGIN, { crossOrigin: "anonymous" });
   return (
     <html lang="de" suppressHydrationWarning>
       <head>
