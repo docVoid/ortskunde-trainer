@@ -1,11 +1,15 @@
 import { catalogSchema, type Catalog } from "./schema";
 
-export type CatalogOrigin = "demo" | "file" | "online";
+export type CatalogOrigin = "demo" | "file" | "local" | "online";
 export type AccessLoss = "revoked" | "unavailable";
 
 export interface PendingUpdate {
   version: number;
   catalog: Catalog;
+}
+
+export interface SharedCatalog {
+  slug: string;
 }
 
 export interface StoredCatalog {
@@ -19,6 +23,7 @@ export interface StoredCatalog {
   pendingUpdate?: PendingUpdate;
   accessLoss?: AccessLoss;
   locallyModified?: boolean;
+  shared?: SharedCatalog;
 }
 
 export type UpdateCheckResult =
@@ -33,10 +38,21 @@ export const UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
 
 const DEMO_PROGRESS_PREFIX = "demo";
 const FILE_PROGRESS_PREFIX = "k:";
+const LOCAL_PROGRESS_PREFIX = "l:";
 const ONLINE_PROGRESS_PREFIX = "c:";
+const FILE_KEY_PREFIX = "file:";
+const LOCAL_KEY_PREFIX = "local:";
+const ID_RADIX = 36;
+const RANDOM_ID_LENGTH = 6;
+const FRACTION_DIGITS_START = "0.".length;
+const DEVICE_ORIGINS: readonly CatalogOrigin[] = ["file", "local"];
 
 export function fileCatalogKey(name: string): string {
-  return `file:${name}`;
+  return `${FILE_KEY_PREFIX}${name}`;
+}
+
+export function newLocalCatalogId(now = Date.now(), random = Math.random()): string {
+  return `${now.toString(ID_RADIX)}${random.toString(ID_RADIX).slice(FRACTION_DIGITS_START, FRACTION_DIGITS_START + RANDOM_ID_LENGTH)}`;
 }
 
 export function onlineCatalogKey(slug: string): string {
@@ -51,6 +67,14 @@ export function fileCatalog(catalog: Catalog): StoredCatalog {
   return { key: fileCatalogKey(catalog.name), origin: "file", catalog };
 }
 
+export function localCatalog(catalog: Catalog, id = newLocalCatalogId()): StoredCatalog {
+  return { key: `${LOCAL_KEY_PREFIX}${id}`, origin: "local", catalog: { ...catalog, demo: false } };
+}
+
+export function isDeviceCatalog(stored: StoredCatalog): boolean {
+  return DEVICE_ORIGINS.includes(stored.origin);
+}
+
 export function onlineCatalog(slug: string, version: number, catalog: Catalog, accessToken?: string, now = Date.now()): StoredCatalog {
   return { key: onlineCatalogKey(slug), origin: "online", catalog, slug, version, accessToken, checkedAt: now };
 }
@@ -58,7 +82,8 @@ export function onlineCatalog(slug: string, version: number, catalog: Catalog, a
 export function progressPrefix(stored: StoredCatalog): string {
   if (stored.origin === "demo") return DEMO_PROGRESS_PREFIX;
   if (stored.origin === "online") return `${ONLINE_PROGRESS_PREFIX}${stored.slug}`;
-  return `${FILE_PROGRESS_PREFIX}${stored.catalog.name}`;
+  if (stored.origin === "local") return `${LOCAL_PROGRESS_PREFIX}${stored.key.slice(LOCAL_KEY_PREFIX.length)}`;
+  return `${FILE_PROGRESS_PREFIX}${stored.key.slice(FILE_KEY_PREFIX.length)}`;
 }
 
 export function migrateLegacyCatalog(legacy: unknown): StoredCatalog | null {
@@ -124,5 +149,9 @@ export function canApplyAutomatically(stored: StoredCatalog): boolean {
 }
 
 export function withEditedCatalog(stored: StoredCatalog, catalog: Catalog): StoredCatalog {
-  return { ...stored, catalog, locallyModified: stored.origin === "file" ? stored.locallyModified : true };
+  return { ...stored, catalog, locallyModified: isDeviceCatalog(stored) ? stored.locallyModified : true };
+}
+
+export function withSharing(stored: StoredCatalog, shared: SharedCatalog): StoredCatalog {
+  return { ...stored, shared };
 }

@@ -1,18 +1,31 @@
 "use client";
 
-import { Button } from "@/components/Controls";
+import { Button, ButtonLink } from "@/components/Controls";
+import { CategoryCounts } from "@/components/Category";
 import { useCatalogs } from "@/components/catalogs/CatalogProvider";
-import { DEMO_KEY, type StoredCatalog } from "@/lib/catalogLibrary";
+import { useCreateLocalCatalog } from "@/components/deviceEditor/useCreateLocalCatalog";
+import { copiedCatalog } from "@/lib/catalogEditing";
+import { DEMO_KEY, isDeviceCatalog, type StoredCatalog } from "@/lib/catalogLibrary";
+import { downloadCatalog } from "@/lib/download";
+import { deviceCatalogEditorPath } from "@/lib/paths";
 
 const ORIGIN_LABEL: Record<StoredCatalog["origin"], string> = {
-  demo: "Demo",
-  file: "aus Datei",
-  online: "online",
+  demo: "Demo-Katalog",
+  file: "Aus Datei eingelesen · nur auf diesem Gerät",
+  local: "Eigener Katalog · nur auf diesem Gerät",
+  online: "Online",
 };
 
 function originText(stored: StoredCatalog): string {
-  if (stored.origin !== "online") return ORIGIN_LABEL[stored.origin];
-  return `${ORIGIN_LABEL.online} · Kennung ${stored.slug} · Version ${stored.version}`;
+  if (stored.origin === "online") return `${ORIGIN_LABEL.online} · Kennung ${stored.slug} · Version ${stored.version}`;
+  if (stored.shared) return `${ORIGIN_LABEL[stored.origin]} · online bereitgestellt als ${stored.shared.slug}`;
+  return ORIGIN_LABEL[stored.origin];
+}
+
+function removalQuestion(stored: StoredCatalog): string {
+  const name = `„${stored.catalog.name}“ von diesem Gerät entfernen?`;
+  if (isDeviceCatalog(stored)) return `${name} Der Katalog ist nur hier gespeichert. Ohne Export geht er verloren.`;
+  return `${name} Du kannst ihn später erneut abonnieren.`;
 }
 
 function StatusNotes({ stored }: { stored: StoredCatalog }) {
@@ -50,34 +63,57 @@ function PendingUpdate({ stored }: { stored: StoredCatalog }) {
   );
 }
 
-function CatalogRow({ stored, isActive }: { stored: StoredCatalog; isActive: boolean }) {
+function CatalogActions({ stored, isActive }: { stored: StoredCatalog; isActive: boolean }) {
   const { activate, removeCatalog } = useCatalogs();
+  const createLocalCatalog = useCreateLocalCatalog();
+  const editable = isDeviceCatalog(stored);
   const isEditedDemo = stored.key === DEMO_KEY && !!stored.locallyModified;
-  const removable = stored.key !== DEMO_KEY;
   return (
-    <li className="py-3 border-b border-rule">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p>
-          <strong>{stored.catalog.name}</strong>
-          {isActive && <span className="ml-2 text-[13px] uppercase tracking-wide text-ok">aktiv</span>}
-        </p>
-        <p className="text-[14px] text-muted">{originText(stored)}</p>
-      </div>
+    <div className="mt-3 flex flex-wrap gap-2">
+      {!isActive && (
+        <Button kind="primary" onClick={() => activate(stored.key)}>
+          Aktivieren
+        </Button>
+      )}
+      {editable ? (
+        <ButtonLink href={deviceCatalogEditorPath(stored.key)}>Bearbeiten</ButtonLink>
+      ) : (
+        <Button onClick={() => createLocalCatalog(copiedCatalog(stored.catalog))}>Als eigenen Katalog kopieren</Button>
+      )}
+      <Button kind="quiet" onClick={() => downloadCatalog(stored.catalog)}>
+        Exportieren
+      </Button>
+      {stored.key !== DEMO_KEY && (
+        <Button
+          kind="quiet"
+          onClick={() => {
+            if (window.confirm(removalQuestion(stored))) void removeCatalog(stored.key);
+          }}
+        >
+          Entfernen
+        </Button>
+      )}
+      {isEditedDemo && (
+        <Button kind="quiet" onClick={() => removeCatalog(DEMO_KEY)}>
+          Demo zurücksetzen
+        </Button>
+      )}
+    </div>
+  );
+}
+
+function CatalogRow({ stored, isActive }: { stored: StoredCatalog; isActive: boolean }) {
+  return (
+    <li className={`p-3 border ${isActive ? "border-ink border-l-4 border-l-accent" : "border-rule"}`}>
+      <p className="flex flex-wrap items-baseline gap-x-2">
+        <strong className="text-lg">{stored.catalog.name}</strong>
+        {isActive && <span className="text-[13px] uppercase tracking-wide text-ok">aktiv</span>}
+      </p>
+      <p className="text-[14px] text-muted">{originText(stored)}</p>
+      <CategoryCounts entries={stored.catalog.entries} className="mt-1" />
       <StatusNotes stored={stored} />
       <PendingUpdate stored={stored} />
-      <div className="mt-2 flex flex-wrap gap-2">
-        {!isActive && <Button onClick={() => activate(stored.key)}>Aktivieren</Button>}
-        {removable && (
-          <Button kind="quiet" onClick={() => removeCatalog(stored.key)}>
-            Vom Gerät entfernen
-          </Button>
-        )}
-        {isEditedDemo && (
-          <Button kind="quiet" onClick={() => removeCatalog(DEMO_KEY)}>
-            Demo zurücksetzen
-          </Button>
-        )}
-      </div>
+      <CatalogActions stored={stored} isActive={isActive} />
     </li>
   );
 }
@@ -87,14 +123,14 @@ export function MyCatalogs() {
   const hasOnlineCatalogs = catalogs.some((stored) => stored.origin === "online");
   return (
     <div>
-      <ul className="mt-2 border-t border-rule">
+      <ul className="mt-3 space-y-3">
         {catalogs.map((stored) => (
           <CatalogRow key={stored.key} stored={stored} isActive={stored.key === active.key} />
         ))}
       </ul>
       {hasOnlineCatalogs && (
         <Button kind="quiet" className="mt-3" disabled={checking} onClick={() => checkForUpdates(true)}>
-          {checking ? "Prüfe …" : "Auf neue Versionen prüfen"}
+          {checking ? "Prüfe …" : "Online-Kataloge auf neue Versionen prüfen"}
         </Button>
       )}
     </div>

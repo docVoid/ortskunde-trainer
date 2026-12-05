@@ -4,6 +4,7 @@ export const OFFLINE_ROUTES = [
   "/editor/",
   "/fortschritt/",
   "/katalog/",
+  "/katalog/bearbeiten/",
   "/kataloge/",
   "/freischalten/",
   "/erstellen/",

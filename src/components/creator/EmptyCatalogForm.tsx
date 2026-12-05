@@ -23,14 +23,14 @@ export function EmptyCatalogForm({ onCreate }: { onCreate: (catalog: Catalog) =>
   return (
     <form onSubmit={create} className="mt-2 space-y-3 max-w-xl">
       <TextField label="Name des Katalogs" value={name} onValueChange={setName} hint="z. B. „Ortskunde Musterstadt“" required />
-      <TextField label="Wache" value={startName} onValueChange={setStartName} hint="Startpunkt aller Anfahrten" required />
+      <TextField label="Startpunkt" value={startName} onValueChange={setStartName} hint="Von hier beginnen alle Anfahrten, z. B. die Wache" required />
       <p className="text-[15px]">
-        {startPoint ? "Lage der Wache gesetzt." : "Auf die Karte tippen, um die Lage der Wache zu setzen."} Für eine genaue Lage
-        vorher hineinzoomen. Sie lässt sich später im Bearbeiten-Bereich ändern.
+        {startPoint ? "Lage des Startpunkts gesetzt." : "Auf die Karte tippen, um die Lage des Startpunkts zu setzen."} Für eine genaue Lage
+        vorher hineinzoomen. Sie lässt sich später unter „Allgemein“ ändern.
       </p>
-      <MapView start={startPoint} marker={startPoint} onMapClick={setStartPoint} ariaLabel="Karte zur Wahl der Wache" />
+      <MapView start={startPoint} marker={startPoint} onMapClick={setStartPoint} ariaLabel="Karte zur Wahl des Startpunkts" />
       <Button kind="primary" type="submit" disabled={!complete}>
-        Leeren Katalog verwenden
+        Katalog anlegen
       </Button>
     </form>
   );

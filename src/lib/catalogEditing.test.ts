@@ -1,6 +1,7 @@
 import { describe, expect, it } from "@jest/globals";
 import { sampleCatalog } from "@/testing/catalogFixtures";
 import {
+  copiedCatalog,
   createEmptyCatalog,
   createEntry,
   locationKindOf,
@@ -25,6 +26,15 @@ describe("catalog editing", () => {
     expect(empty.name).toBe("Ortskunde Musterstadt");
     expect(empty.start).toEqual({ name: "Wache Mitte", point: [9.99, 48.4] });
     expect(catalogSchema.safeParse(empty).success).toBe(true);
+  });
+
+  it("copies a catalog as an independent, non-demo catalog", () => {
+    const original = sampleCatalog({ name: "Demo", demo: true });
+    const copy = copiedCatalog(original);
+    expect(copy.name).toBe("Demo (Kopie)");
+    expect(copy.demo).toBe(false);
+    expect(copy.entries).toEqual(original.entries);
+    expect(copy.entries).not.toBe(original.entries);
   });
 
   it("creates a new entry with a fresh id and the next number of its category", () => {

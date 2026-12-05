@@ -35,7 +35,7 @@ export function useCatalogDraft(slug: string) {
       status: "ready",
       catalog: draft?.catalog ?? catalog,
       published: catalog,
-      baseVersion: draft?.baseVersion ?? version,
+      baseVersion: draft && !draft.rebaseOnLoad ? draft.baseVersion : version,
       serverVersion: version,
       dirty: !!draft,
     });

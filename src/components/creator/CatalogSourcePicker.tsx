@@ -1,40 +1,50 @@
 "use client";
 
 import { Button } from "@/components/Controls";
-import { CatalogFileImport } from "@/components/catalogs/CatalogFileImport";
+import { CategoryCounts } from "@/components/Category";
 import { useCatalogs } from "@/components/catalogs/CatalogProvider";
 import { EmptyCatalogForm } from "@/components/creator/EmptyCatalogForm";
+import type { StoredCatalog } from "@/lib/catalogLibrary";
 import type { Catalog } from "@/lib/schema";
 
-export function CatalogSourcePicker({ onPick }: { onPick: (catalog: Catalog) => void }) {
-  const { active } = useCatalogs();
+function TemplateRow({ stored, onPick }: { stored: StoredCatalog; onPick: (catalog: Catalog) => void }) {
   return (
-    <div className="space-y-6">
+    <li className="py-3 border-b border-rule flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <p>
+          <strong>{stored.catalog.name}</strong>
+        </p>
+        <CategoryCounts entries={stored.catalog.entries} />
+      </div>
+      <Button onClick={() => onPick(stored.catalog)}>Als Vorlage kopieren</Button>
+    </li>
+  );
+}
+
+export function CatalogSourcePicker({ onPick, onCopy }: { onPick: (catalog: Catalog) => void; onCopy: (catalog: Catalog) => void }) {
+  const { catalogs } = useCatalogs();
+  return (
+    <div className="space-y-8">
       <section aria-labelledby="h-empty">
         <h2 id="h-empty" className="heading text-xl">
           Leer beginnen
         </h2>
-        <p className="text-[15px] mt-1">Ein neuer Katalog ohne Einträge. Die Einträge legst du danach im Bearbeiten-Bereich an.</p>
+        <p className="text-[15px] mt-1">Ein neuer Katalog ohne Einträge. Die Einträge legst du danach an.</p>
         <EmptyCatalogForm onCreate={onPick} />
       </section>
-      <section aria-labelledby="h-file">
-        <h2 id="h-file" className="heading text-xl">
-          Aus Datei
+      <section aria-labelledby="h-template">
+        <h2 id="h-template" className="heading text-xl">
+          Vorhandenen Katalog als Vorlage
         </h2>
-        <p className="text-[15px] mt-1">Eine Katalogdatei (.katalog.json) im Format dieser App.</p>
-        <CatalogFileImport confirmLabel="Diesen Katalog verwenden" onConfirm={onPick} />
+        <p className="text-[15px] mt-1">
+          Eine eigene Kopie eines Katalogs auf diesem Gerät. Das Original bleibt unverändert, Lernstand wird nicht übernommen.
+        </p>
+        <ul className="mt-2 border-t border-rule">
+          {catalogs.map((stored) => (
+            <TemplateRow key={stored.key} stored={stored} onPick={onCopy} />
+          ))}
+        </ul>
       </section>
-      {active.origin === "file" && (
-        <section aria-labelledby="h-active">
-          <h2 id="h-active" className="heading text-xl">
-            Aktuellen Katalog verwenden
-          </h2>
-          <p className="text-[15px] mt-1">„{active.catalog.name}“ ist auf diesem Gerät aus einer Datei eingelesen.</p>
-          <Button className="mt-2" onClick={() => onPick(structuredClone(active.catalog))}>
-            Diesen Katalog verwenden
-          </Button>
-        </section>
-      )}
     </div>
   );
 }

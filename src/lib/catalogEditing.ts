@@ -13,6 +13,12 @@ export interface EmptyCatalogDetails {
   startPoint: LngLat;
 }
 
+const COPY_NAME_SUFFIX = " (Kopie)";
+
+export function copiedCatalog(catalog: Catalog): Catalog {
+  return { ...structuredClone(catalog), name: `${catalog.name}${COPY_NAME_SUFFIX}`, demo: false };
+}
+
 export function createEmptyCatalog({ name, startName, startPoint }: EmptyCatalogDetails): Catalog {
   return {
     format: CATALOG_FORMAT,

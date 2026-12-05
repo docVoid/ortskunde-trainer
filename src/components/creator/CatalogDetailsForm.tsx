@@ -40,11 +40,11 @@ export function CatalogDetailsForm({ catalog, onCreated }: { catalog: Catalog; o
         value={slug}
         onValueChange={setSlug}
         autoCapitalize="none"
-        hint="Kurz und eindeutig, z. B. „musterstadt-ff“. Kleinbuchstaben, Ziffern und Bindestriche. Damit wird der Katalog freigeschaltet."
+        hint="Kurz und eindeutig, z. B. „musterstadt-nord“. Kleinbuchstaben, Ziffern und Bindestriche. Damit wird der Katalog freigeschaltet."
         required
       />
       <TextField label="Region" value={region} onValueChange={setRegion} hint="z. B. „Musterstadt und Umgebung“" required />
-      <TextField label="Herausgeber" value={publisher} onValueChange={setPublisher} hint="z. B. „Freiwillige Feuerwehr Musterstadt“" required />
+      <TextField label="Herausgeber" value={publisher} onValueChange={setPublisher} hint="Organisation, die den Katalog herausgibt, z. B. „Rettungswache Musterstadt“" required />
       <Checkbox isOn={rightsConfirmed} onValueChange={setRightsConfirmed} className="items-start">
         <span className="text-[15px]">
           Ich bin berechtigt, diese Inhalte im Namen des Herausgebers hochzuladen. Sie sind nicht als Verschlusssache
@@ -54,7 +54,7 @@ export function CatalogDetailsForm({ catalog, onCreated }: { catalog: Catalog; o
         </span>
       </Checkbox>
       <Button kind="primary" type="submit" disabled={busy || !rightsConfirmed}>
-        {busy ? "Lege an …" : "Katalog anlegen"}
+        {busy ? "Stelle bereit …" : "Online bereitstellen"}
       </Button>
       <SubmissionErrorMessage error={error} />
     </form>

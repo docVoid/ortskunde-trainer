@@ -9,7 +9,6 @@ import { normalize } from "@/lib/names";
 import { CATEGORY_LABEL, type Catalog, type Entry } from "@/lib/schema";
 import { EntryForm } from "./EntryForm";
 
-const DRAFT_SAVED_MESSAGE = "In den Entwurf übernommen. Zum Veröffentlichen unten „Version veröffentlichen“ wählen.";
 const DEFAULT_NEW_CATEGORY = "green";
 
 function EntryPicker({ catalog, selectedId, onSelect }: { catalog: Catalog; selectedId: string | null; onSelect: (id: string) => void }) {
@@ -53,7 +52,15 @@ function EntryPicker({ catalog, selectedId, onSelect }: { catalog: Catalog; sele
   );
 }
 
-function SelectedEntry({ catalog, entry, onChange, onRemove }: { catalog: Catalog; entry: Entry; onChange: (entry: Entry) => void; onRemove: () => void }) {
+interface SelectedEntryProps {
+  catalog: Catalog;
+  entry: Entry;
+  savedMessage: string;
+  onChange: (entry: Entry) => void;
+  onRemove: () => void;
+}
+
+function SelectedEntry({ catalog, entry, savedMessage, onChange, onRemove }: SelectedEntryProps) {
   return (
     <div className="mt-5 border-t-2 border-ink pt-4">
       <h3 className="heading text-xl">{entry.name}</h3>
@@ -61,7 +68,7 @@ function SelectedEntry({ catalog, entry, onChange, onRemove }: { catalog: Catalo
         <EntryForm key={entry.id} catalog={catalog} entry={entry} onChange={onChange} />
       </div>
       <h4 className="heading text-lg mt-6">Anfahrten</h4>
-      <ApproachEditor key={entry.id} entry={entry} savedMessage={DRAFT_SAVED_MESSAGE} onSave={async (approaches) => onChange({ ...entry, approaches })} />
+      <ApproachEditor key={entry.id} entry={entry} savedMessage={savedMessage} onSave={async (approaches) => onChange({ ...entry, approaches })} />
       <Button
         kind="quiet"
         className="mt-6"
@@ -75,7 +82,7 @@ function SelectedEntry({ catalog, entry, onChange, onRemove }: { catalog: Catalo
   );
 }
 
-export function EntriesPanel({ catalog, onChange }: { catalog: Catalog; onChange: (catalog: Catalog) => void }) {
+export function EntriesPanel({ catalog, onChange, savedMessage }: { catalog: Catalog; onChange: (catalog: Catalog) => void; savedMessage: string }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = catalog.entries.find((e) => e.id === selectedId) ?? null;
 
@@ -96,6 +103,7 @@ export function EntriesPanel({ catalog, onChange }: { catalog: Catalog; onChange
         <SelectedEntry
           catalog={catalog}
           entry={selected}
+          savedMessage={savedMessage}
           onChange={(entry) => onChange(withEntry(catalog, entry))}
           onRemove={() => {
             onChange(withoutEntry(catalog, selected.id));

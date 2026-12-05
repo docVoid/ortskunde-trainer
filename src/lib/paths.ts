@@ -15,3 +15,7 @@ export function filterByCategories(entries: Entry[], categories: Category[]): En
 export function editorPath(slug: string): string {
   return `/bearbeiten/?kennung=${encodeURIComponent(slug)}`;
 }
+
+export function deviceCatalogEditorPath(key: string): string {
+  return `/katalog/bearbeiten/?id=${encodeURIComponent(key)}`;
+}

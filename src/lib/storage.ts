@@ -43,3 +43,10 @@ export async function removeKey(k: StorageKey): Promise<void> {
   await del(k, browserStore);
 }
 
+
+export async function requestPersistentStorage(): Promise<void> {
+  if (typeof navigator === "undefined" || !navigator.storage?.persist) return;
+  try {
+    await navigator.storage.persist();
+  } catch {}
+}

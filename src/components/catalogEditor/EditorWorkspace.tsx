@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button, Feedback } from "@/components/Controls";
+import { TabBar } from "@/components/forms/TabBar";
 import type { EditorCatalogInfo } from "@/lib/catalogApiTypes";
 import { AccessPanel } from "./AccessPanel";
 import { EntriesPanel } from "./EntriesPanel";
@@ -16,6 +17,8 @@ const TABS = [
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
+
+const DRAFT_SAVED_MESSAGE = "In den Entwurf übernommen. Zum Veröffentlichen oben „Version veröffentlichen“ wählen.";
 
 export function EditorWorkspace({ info, onInfo, onLogout }: { info: EditorCatalogInfo; onInfo: (info: EditorCatalogInfo) => void; onLogout: () => void }) {
   const { state, update, discard, publish, reload } = useCatalogDraft(info.slug);
@@ -52,22 +55,9 @@ export function EditorWorkspace({ info, onInfo, onLogout }: { info: EditorCatalo
         onPublish={publish}
         onDiscard={discard}
       />
-      <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Bereiche">
-        {TABS.map(({ id, label }) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={tab === id}
-            onClick={() => setTab(id)}
-            className={`h-10 px-3 border ${tab === id ? "border-ink bg-ink/8 font-semibold" : "border-rule"}`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      <TabBar tabs={TABS} selected={tab} onSelect={setTab} label="Bereiche" />
       <section role="tabpanel" className="mt-4">
-        {tab === "entries" && <EntriesPanel catalog={state.catalog} onChange={update} />}
+        {tab === "entries" && <EntriesPanel catalog={state.catalog} onChange={update} savedMessage={DRAFT_SAVED_MESSAGE} />}
         {tab === "general" && <GeneralForm catalog={state.catalog} onChange={update} />}
         {tab === "access" && <AccessPanel info={info} onInfo={onInfo} />}
       </section>

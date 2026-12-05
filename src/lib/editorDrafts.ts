@@ -7,7 +7,10 @@ import type { Catalog } from "./schema";
 export interface EditorDraft {
   baseVersion: number;
   catalog: Catalog;
+  rebaseOnLoad?: boolean;
 }
+
+const UNKNOWN_BASE_VERSION = 0;
 
 type DraftsBySlug = Record<string, EditorDraft>;
 
@@ -31,4 +34,13 @@ export function deleteDraft(slug: string): Promise<void> {
     delete drafts[slug];
     await save("drafts", drafts);
   });
+}
+
+export async function hasPendingOnlineDraft(slug: string): Promise<boolean> {
+  const draft = await loadDraft(slug);
+  return !!draft && !draft.rebaseOnLoad;
+}
+
+export function handOverDeviceCatalog(slug: string, catalog: Catalog): Promise<void> {
+  return saveDraft(slug, { baseVersion: UNKNOWN_BASE_VERSION, catalog, rebaseOnLoad: true });
 }

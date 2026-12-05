@@ -6,13 +6,17 @@ import {
   canApplyAutomatically,
   demoCatalog,
   fileCatalog,
+  isDeviceCatalog,
   isUpdateCheckDue,
+  localCatalog,
+  newLocalCatalogId,
   migrateLegacyCatalog,
   onlineCatalog,
   progressPrefix,
   upsertCatalog,
   withEditedCatalog,
   withoutCatalog,
+  withSharing,
   withUpdateResults,
   UPDATE_CHECK_INTERVAL_MS,
 } from "./catalogLibrary";
@@ -23,6 +27,15 @@ describe("progressPrefix", () => {
   it("keeps the legacy prefixes for demo and file catalogs", () => {
     expect(progressPrefix(demoCatalog(sampleCatalog({ demo: true })))).toBe("demo");
     expect(progressPrefix(fileCatalog(sampleCatalog({ name: "Musterstadt" })))).toBe("k:Musterstadt");
+  });
+
+  it("keeps file catalog progress when the catalog is renamed", () => {
+    const stored = fileCatalog(sampleCatalog({ name: "Musterstadt" }));
+    expect(progressPrefix(withEditedCatalog(stored, sampleCatalog({ name: "Neu" })))).toBe("k:Musterstadt");
+  });
+
+  it("uses the stable id for local catalogs", () => {
+    expect(progressPrefix(localCatalog(sampleCatalog(), "abc"))).toBe("l:abc");
   });
 
   it("uses the slug for online catalogs so renames keep progress", () => {
@@ -40,6 +53,34 @@ describe("migrateLegacyCatalog", () => {
   it("ignores the demo catalog and invalid data", () => {
     expect(migrateLegacyCatalog(sampleCatalog({ demo: true }))).toBeNull();
     expect(migrateLegacyCatalog({ nonsense: true })).toBeNull();
+  });
+});
+
+describe("local catalogs", () => {
+  it("creates distinct keys and never marks the copy as demo", () => {
+    const stored = localCatalog(sampleCatalog({ demo: true }), "abc");
+    expect(stored.key).toBe("local:abc");
+    expect(stored.origin).toBe("local");
+    expect(stored.catalog.demo).toBe(false);
+    expect(newLocalCatalogId(1, 0.5)).not.toBe(newLocalCatalogId(1, 0.25));
+  });
+
+  it("treats file and local catalogs as editable on the device only", () => {
+    expect(isDeviceCatalog(localCatalog(sampleCatalog()))).toBe(true);
+    expect(isDeviceCatalog(fileCatalog(sampleCatalog()))).toBe(true);
+    expect(isDeviceCatalog(onlineCatalog("muster-ff", 1, sampleCatalog()))).toBe(false);
+    expect(isDeviceCatalog(demoCatalog(sampleCatalog()))).toBe(false);
+  });
+
+  it("does not flag edits of local catalogs as local modifications", () => {
+    const edited = withEditedCatalog(localCatalog(sampleCatalog()), sampleCatalog({ hint: "neu" }));
+    expect(edited.locallyModified).toBeUndefined();
+    expect(edited.catalog.hint).toBe("neu");
+  });
+
+  it("remembers where a local catalog was shared", () => {
+    const shared = withSharing(localCatalog(sampleCatalog()), { slug: "muster-ff" });
+    expect(shared.shared).toEqual({ slug: "muster-ff" });
   });
 });
 

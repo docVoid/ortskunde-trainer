@@ -12,9 +12,11 @@ import {
   upsertCatalog,
   withEditedCatalog,
   withoutCatalog,
+  withSharing,
   withUpdateResults,
   DEMO_KEY,
   type CheckedCatalog,
+  type SharedCatalog,
   type StoredCatalog,
 } from "@/lib/catalogLibrary";
 import { catalogSchema, type Catalog } from "@/lib/schema";
@@ -32,6 +34,8 @@ interface CatalogContextValue {
   addCatalog: (stored: StoredCatalog) => Promise<void>;
   removeCatalog: (key: string) => Promise<void>;
   editActiveCatalog: (catalog: Catalog) => Promise<void>;
+  editCatalog: (key: string, catalog: Catalog) => Promise<void>;
+  rememberSharing: (key: string, shared: SharedCatalog) => Promise<void>;
   applyUpdate: (key: string) => Promise<void>;
   checkForUpdates: (force?: boolean) => Promise<void>;
 }
@@ -157,13 +161,27 @@ export function CatalogProvider({ children }: { children: React.ReactNode }) {
     [commitList, commitActiveKey, activeKey],
   );
 
-  const editActiveCatalog = useCallback(
-    async (catalog: Catalog) => {
-      const current = listRef.current.find((stored) => stored.key === activeKey) ?? (activeKey === DEMO_KEY ? DEMO_ENTRY : undefined);
-      if (!current) return;
-      await commitList(upsertCatalog(listRef.current, withEditedCatalog(current, catalog)));
+  const findStored = useCallback(
+    (key: string) => listRef.current.find((stored) => stored.key === key) ?? (key === DEMO_KEY ? DEMO_ENTRY : undefined),
+    [],
+  );
+
+  const editCatalog = useCallback(
+    async (key: string, catalog: Catalog) => {
+      const current = findStored(key);
+      if (current) await commitList(upsertCatalog(listRef.current, withEditedCatalog(current, catalog)));
     },
-    [commitList, activeKey],
+    [commitList, findStored],
+  );
+
+  const editActiveCatalog = useCallback((catalog: Catalog) => editCatalog(activeKey, catalog), [editCatalog, activeKey]);
+
+  const rememberSharing = useCallback(
+    async (key: string, shared: SharedCatalog) => {
+      const current = findStored(key);
+      if (current) await commitList(upsertCatalog(listRef.current, withSharing(current, shared)));
+    },
+    [commitList, findStored],
   );
 
   const applyUpdate = useCallback(
@@ -183,6 +201,8 @@ export function CatalogProvider({ children }: { children: React.ReactNode }) {
     addCatalog,
     removeCatalog,
     editActiveCatalog,
+    editCatalog,
+    rememberSharing,
     applyUpdate,
     checkForUpdates,
   };

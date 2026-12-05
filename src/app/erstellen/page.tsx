@@ -1,41 +1,24 @@
 "use client";
 
-import { useState } from "react";
-import { CategoryCounts } from "@/components/Category";
-import { CatalogDetailsForm } from "@/components/creator/CatalogDetailsForm";
+import Link from "next/link";
 import { CatalogSourcePicker } from "@/components/creator/CatalogSourcePicker";
-import { CreatedCatalog } from "@/components/creator/CreatedCatalog";
-import type { CreatedCatalogResponse } from "@/lib/catalogApiTypes";
-import type { Catalog } from "@/lib/schema";
+import { useCreateLocalCatalog } from "@/components/deviceEditor/useCreateLocalCatalog";
+import { copiedCatalog } from "@/lib/catalogEditing";
 
 export default function CreateCatalogPage() {
-  const [catalog, setCatalog] = useState<Catalog | null>(null);
-  const [created, setCreated] = useState<CreatedCatalogResponse | null>(null);
-
+  const createLocalCatalog = useCreateLocalCatalog();
   return (
     <div>
-      <h1 className="heading text-3xl">Katalog erstellen</h1>
+      <Link href="/katalog/" className="text-[15px] text-muted hover:text-ink">
+        ← Kataloge
+      </Link>
+      <h1 className="heading text-3xl mt-1">Neuen Katalog erstellen</h1>
       <p className="mt-1 text-[15px]">
-        Für Feuerwehren, die ihren Ortskunde-Katalog online bereitstellen wollen. Der Katalog ist zunächst privat und nur mit
-        Mitglieder-Code erreichbar.
+        Der Katalog wird nur auf diesem Gerät gespeichert, ohne Anmeldung und ohne Upload. Später kannst du ihn als Datei
+        exportieren oder online für deine Organisation bereitstellen.
       </p>
-      <div className="mt-5">
-        {created ? (
-          <CreatedCatalog created={created} />
-        ) : catalog ? (
-          <>
-            <p>
-              Grundlage: <strong>{catalog.name}</strong> mit {catalog.entries.length} Einträgen.{" "}
-              <button type="button" className="underline underline-offset-2 text-[15px]" onClick={() => setCatalog(null)}>
-                Andere Grundlage wählen
-              </button>
-            </p>
-            <CategoryCounts entries={catalog.entries} className="mt-1 mb-4" />
-            <CatalogDetailsForm catalog={catalog} onCreated={setCreated} />
-          </>
-        ) : (
-          <CatalogSourcePicker onPick={setCatalog} />
-        )}
+      <div className="mt-6">
+        <CatalogSourcePicker onPick={createLocalCatalog} onCopy={(catalog) => createLocalCatalog(copiedCatalog(catalog))} />
       </div>
     </div>
   );

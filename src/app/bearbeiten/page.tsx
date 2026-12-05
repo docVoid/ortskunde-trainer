@@ -41,8 +41,8 @@ function CatalogEditorPage() {
             Anmeldung mit Kennung und Bearbeiter-Code. Noch kein Online-Katalog?{" "}
             <Link href="/erstellen/" className="underline underline-offset-2">
               Katalog erstellen
-            </Link>
-            .
+            </Link>{" "}
+            und danach unter „Weitergeben“ online bereitstellen.
           </p>
           <EditorLogin initialSlug={slug} onLoggedIn={loggedIn} />
         </>
