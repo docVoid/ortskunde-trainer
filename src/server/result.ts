@@ -4,6 +4,7 @@ export type Failure =
   | { kind: "unauthorized" }
   | { kind: "wrongCredentials" }
   | { kind: "tooManyAttempts" }
+  | { kind: "creationLimit" }
   | { kind: "slugTaken" }
   | { kind: "tooLarge" }
   | { kind: "conflict"; currentVersion: number };

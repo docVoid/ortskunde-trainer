@@ -12,12 +12,12 @@ export interface TestServices extends Services {
   close: () => Promise<void>;
 }
 
-export async function createTestServices(): Promise<TestServices> {
+export async function createTestServices({ relaxedCreationLimit = false } = {}): Promise<TestServices> {
   const { sql, close } = await createMigratedTestDatabase();
   let now = TEST_START_TIME;
   return {
     sql,
-    config: { tokenSecret: TEST_TOKEN_SECRET, codePepper: TEST_CODE_PEPPER, adminPassword: TEST_ADMIN_PASSWORD },
+    config: { tokenSecret: TEST_TOKEN_SECRET, codePepper: TEST_CODE_PEPPER, adminPassword: TEST_ADMIN_PASSWORD, relaxedCreationLimit },
     now: () => new Date(now),
     advance: (ms) => {
       now += ms;

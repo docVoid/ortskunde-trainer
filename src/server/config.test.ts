@@ -14,6 +14,13 @@ describe("server config", () => {
     expect(readServerConfig({ ...BASE_ENV, ADMIN_PASSWORD: "y".repeat(16), VERCEL: "1" }).adminPassword).toHaveLength(16);
   });
 
+  it("relaxes the creation limit only for local development", () => {
+    const env = { ...BASE_ENV, ADMIN_PASSWORD: "y".repeat(16) };
+    expect(readServerConfig({ ...env, NODE_ENV: "development" }).relaxedCreationLimit).toBe(true);
+    expect(readServerConfig({ ...env, NODE_ENV: "production" }).relaxedCreationLimit).toBe(false);
+    expect(readServerConfig({ ...env, NODE_ENV: "development", VERCEL: "1" }).relaxedCreationLimit).toBe(false);
+  });
+
   it("names missing variables", () => {
     expect(() => readServerConfig({ ...BASE_ENV })).toThrow(/ADMIN_PASSWORD/);
   });

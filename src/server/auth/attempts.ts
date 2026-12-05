@@ -23,6 +23,7 @@ export const ATTEMPT_POLICIES = {
   adminPerClient: { maxAttempts: 5, windowMs: 15 * MINUTE_MS, lockMs: HOUR_MS },
   createPerClient: { maxAttempts: 5, windowMs: DAY_MS, lockMs: DAY_MS },
   createGlobal: { maxAttempts: 30, windowMs: DAY_MS, lockMs: DAY_MS },
+  createInDevelopment: { maxAttempts: 1000, windowMs: DAY_MS, lockMs: MINUTE_MS },
 } satisfies Record<string, AttemptPolicy>;
 
 export function isLocked(state: AttemptState | undefined, now: Date): boolean {

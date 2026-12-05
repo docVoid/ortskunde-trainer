@@ -126,6 +126,27 @@ describe("creating catalogs", () => {
       const statuses = [];
       for (let i = 0; i < 6; i++) statuses.push((await post()).status);
       expect(statuses).toEqual([201, 201, 201, 201, 201, 429]);
+      expect((await (await post()).json()).error).toContain("zu viele Online-Kataloge");
+    } finally {
+      await fresh.close();
+    }
+  });
+
+  it("allows many creations when the limit is relaxed for local development", async () => {
+    const fresh = await createTestServices({ relaxedCreationLimit: true });
+    try {
+      const statuses = [];
+      for (let i = 0; i < 6; i++) {
+        const response = await catalogs.create(
+          apiRequest("POST", "/api/catalogs", {
+            body: { slug: nextSlug(), region: "R", publisher: "P", rightsConfirmed: true, catalog: sampleCatalog() },
+            headers: { "x-forwarded-for": "10.9.7.7" },
+          }),
+          fresh,
+        );
+        statuses.push(response.status);
+      }
+      expect(statuses).toEqual([201, 201, 201, 201, 201, 201]);
     } finally {
       await fresh.close();
     }

@@ -39,7 +39,8 @@ export interface CatalogReader {
   isAdmin?: boolean;
 }
 
-function creationScopes(clientId: string): AttemptScope[] {
+function creationScopes(clientId: string, relaxed: boolean): AttemptScope[] {
+  if (relaxed) return [{ key: `create:development:${clientId}`, policy: ATTEMPT_POLICIES.createInDevelopment }];
   return [
     { key: `create:client:${clientId}`, policy: ATTEMPT_POLICIES.createPerClient },
     { key: "create:global", policy: ATTEMPT_POLICIES.createGlobal },
@@ -52,8 +53,8 @@ export async function listPublicCatalogs(services: Services): Promise<PublicCata
 
 export async function createCatalog(services: Services, request: CreateCatalogRequest, clientId: string): Promise<Result<CreatedCatalog>> {
   const now = services.now();
-  const scopes = creationScopes(clientId);
-  if (!(await reserveAttempt(services.sql, scopes, now))) return failure({ kind: "tooManyAttempts" });
+  const scopes = creationScopes(clientId, services.config.relaxedCreationLimit);
+  if (!(await reserveAttempt(services.sql, scopes, now))) return failure({ kind: "creationLimit" });
   const created = await insertNewCatalog(services, request, now);
   if (!created.ok && created.failure.kind !== "slugTaken") await releaseAttempt(services.sql, scopes, now);
   return created;
