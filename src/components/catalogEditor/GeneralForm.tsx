@@ -16,13 +16,13 @@ export function GeneralForm({ catalog, onChange }: { catalog: Catalog; onChange:
       <TextField label="Stand" value={catalog.asOf ?? ""} onValueChange={(asOf) => set({ asOf: asOf || undefined })} hint="z. B. 2026-12-04" />
       <TextField label="Hinweis" value={catalog.hint ?? ""} onValueChange={(hint) => set({ hint: hint || undefined })} hint="Erscheint unter dem Katalognamen, z. B. Quellen." />
       <fieldset className="border border-rule p-3 space-y-3">
-        <legend className="px-1 font-semibold">Wache (Startpunkt aller Anfahrten)</legend>
+        <legend className="px-1 font-semibold">Startpunkt aller Anfahrten</legend>
         <TextField label="Name" value={catalog.start.name} onValueChange={(name) => setStart({ name })} required />
         <TextField label="Hinweis zum ersten Schritt" value={catalog.start.hint ?? ""} onValueChange={(hint) => setStart({ hint: hint || undefined })} />
         <p className="text-[15px]">
           Position: {lat.toFixed(COORDINATE_DIGITS)}, {lng.toFixed(COORDINATE_DIGITS)}. Zum Ändern auf die Karte tippen.
         </p>
-        <MapView start={catalog.start.point} marker={catalog.start.point} onMapClick={(point) => setStart({ point })} ariaLabel="Karte zur Wahl der Wache" />
+        <MapView start={catalog.start.point} marker={catalog.start.point} onMapClick={(point) => setStart({ point })} ariaLabel="Karte zur Wahl des Startpunkts" />
       </fieldset>
     </div>
   );

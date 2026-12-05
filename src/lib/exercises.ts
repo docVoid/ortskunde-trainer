@@ -15,7 +15,7 @@ export const EXERCISE_DESCRIPTION: Record<Exercise, string> = {
   where: "Name lesen und auf der Karte ohne Beschriftung tippen, wo das Ziel liegt.",
   name: "Eine Straße ist auf der Karte markiert. Namen eintippen.",
   district: "Zu einem Namen den richtigen Ortsteil wählen.",
-  drive: "Von der Wache aus Schritt für Schritt Richtung wählen und die nächste Straße nennen.",
+  drive: "Vom Startpunkt aus Schritt für Schritt Richtung wählen und die nächste Straße nennen.",
 };
 
 export function isSuitable(e: Entry, u: Exercise): boolean {

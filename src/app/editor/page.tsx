@@ -8,7 +8,7 @@ import { CategoryBadge } from "@/components/Category";
 import { ApproachEditor } from "@/components/editor/ApproachEditor";
 import { entryPath } from "@/lib/paths";
 
-const SAVED_MESSAGE = "Gespeichert. Zum Weitergeben unter Einstellungen den Katalog exportieren.";
+const SAVED_MESSAGE = "Gespeichert. Zum Weitergeben den Katalog unter „Kataloge“ exportieren.";
 
 function Editor() {
   const id = useSearchParams().get("id") ?? "";

@@ -50,6 +50,18 @@ function ChartIcon() {
   );
 }
 
+function GearIcon() {
+  return (
+    <svg {...ICON_PROPS} className="w-5 h-5">
+      <path
+        strokeLinejoin="round"
+        d="M19.42 10.34 L21.92 10.7 L21.92 13.3 L19.42 13.66 L18.42 16.07 L19.93 18.09 L18.09 19.93 L16.07 18.42 L13.66 19.42 L13.3 21.92 L10.7 21.92 L10.34 19.42 L7.93 18.42 L5.91 19.93 L4.07 18.09 L5.58 16.07 L4.58 13.66 L2.08 13.3 L2.08 10.7 L4.58 10.34 L5.58 7.93 L4.07 5.91 L5.91 4.07 L7.93 5.58 L10.34 4.58 L10.7 2.08 L13.3 2.08 L13.66 4.58 L16.07 5.58 L18.09 4.07 L19.93 5.91 L18.42 7.93Z"
+      />
+      <circle cx="12" cy="12" r="3.2" />
+    </svg>
+  );
+}
+
 const NAV = [
   {
     href: "/",
@@ -76,14 +88,25 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Link href="/" className="heading text-xl tracking-tight">
             Ortskunde-Trainer
           </Link>
-          <Link
-            href="/katalog/"
-            className={`text-[15px] truncate underline-offset-4 hover:underline ${path.startsWith("/katalog") ? "underline" : ""}`}
-            title="Katalog, Import und Einstellungen"
-          >
-            {catalog.demo ? <span className="text-warn">Demo-Katalog</span> : catalog.name}
-            <span className="text-muted"> · Einstellungen</span>
-          </Link>
+          <div className="flex items-center gap-1 min-w-0">
+            <Link
+              href="/katalog/"
+              className={`text-[15px] truncate underline-offset-4 hover:underline ${path.startsWith("/katalog") ? "underline" : ""}`}
+              title="Kataloge wechseln, erstellen und weitergeben"
+            >
+              <span className="text-muted">Katalog: </span>
+              {catalog.demo ? <span className="text-warn">Demo</span> : catalog.name}
+            </Link>
+            <Link
+              href="/einstellungen/"
+              aria-label="Einstellungen"
+              title="Einstellungen"
+              aria-current={path.startsWith("/einstellungen") ? "page" : undefined}
+              className="shrink-0 w-10 h-10 inline-flex items-center justify-center text-muted hover:text-ink aria-[current=page]:text-ink"
+            >
+              <GearIcon />
+            </Link>
+          </div>
         </div>
       </header>
 

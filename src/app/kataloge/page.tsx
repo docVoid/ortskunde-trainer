@@ -83,7 +83,7 @@ export default function PublicCatalogsPage() {
         type="search"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        placeholder="Ort, Region oder Feuerwehr"
+        placeholder="Ort, Region oder Herausgeber"
         className="mt-4 w-full h-12 px-3 border border-ink bg-surface placeholder:text-muted"
       />
       {error && (

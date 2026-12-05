@@ -44,7 +44,7 @@ function UnlockForm() {
     <div>
       <h1 className="heading text-3xl">Katalog freischalten</h1>
       <p className="mt-1 text-[15px]">
-        Kennung und Mitglieder-Code bekommst du von deiner Feuerwehr. Der Katalog wird danach auf diesem Gerät gespeichert
+        Kennung und Mitglieder-Code bekommst du von deiner Organisation. Der Katalog wird danach auf diesem Gerät gespeichert
         und bei Verbindung automatisch auf neue Versionen geprüft.
       </p>
       <form onSubmit={unlock} className="mt-4 space-y-4 max-w-md">

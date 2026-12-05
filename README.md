@@ -4,10 +4,11 @@ Lern-Web-App für schriftliche Ortskundeprüfungen von Maschinistinnen und Masch
 
 > Maßgeblich sind immer die Unterlagen der eigenen Ausbildung.
 
-Der Trainer ist generisch. Im Repository liegt nur ein kleiner, frei gewählter **Demo-Katalog** mit zwölf Beispielzielen. Echte Kataloge kommen auf zwei Wegen auf das Gerät:
+Der Trainer ist generisch. Im Repository liegt nur ein kleiner, frei gewählter **Demo-Katalog** mit zwölf Beispielzielen. Echte Kataloge kommen auf drei Wegen auf das Gerät:
 
+- **Selbst erstellt:** leer oder mit einem vorhandenen Katalog als Vorlage. Der Katalog liegt nur im Browser, lässt sich vollständig bearbeiten, als Datei exportieren und bei Bedarf später online bereitstellen.
 - **Als Datei:** einmalig einlesen. Die Datei wird nur im Browser gespeichert (IndexedDB) und nirgends hochgeladen.
-- **Online:** Feuerwehren stellen einen Katalog bereit und pflegen ihn dort. Öffentliche Kataloge kann jeder abonnieren, private werden mit Kennung und Mitglieder-Code freigeschaltet. Auch online bezogene Kataloge liegen danach auf dem Gerät und funktionieren offline. Mit Verbindung prüft die App auf neue Versionen.
+- **Online:** Organisationen (z. B. Feuerwehren oder Rettungsdienste) stellen einen Katalog bereit und pflegen ihn dort. Öffentliche Kataloge kann jeder abonnieren, private werden mit Kennung und Mitglieder-Code freigeschaltet. Auch online bezogene Kataloge liegen danach auf dem Gerät und funktionieren offline. Mit Verbindung prüft die App auf neue Versionen.
 
 <!-- TODO Screenshots (nur Demo-Daten): docs/nachschlagen.png, docs/fahrt.png, docs/pruefung.png -->
 
@@ -18,14 +19,15 @@ Der Trainer ist generisch. Im Repository liegt nur ein kleiner, frei gewählter 
   - „Wo liegt das?“ auf einer Karte ohne Beschriftung
   - „Wie heißt die markierte Straße?“
   - „Welcher Ortsteil?“
-- **Fahrt üben:** von der Wache aus Richtung ankreuzen und nächste Straße nennen. Drei Hilfestufen: Anfangsbuchstabe, Auswahl, Lösung.
+- **Fahrt üben:** vom Startpunkt aus Richtung ankreuzen und nächste Straße nennen. Drei Hilfestufen: Anfangsbuchstabe, Auswahl, Lösung.
 - **Prüfung:**
   - Ziehung nach Kategorien (Standard 8/4/4/2) mit Timer (Standard 45 Minuten), Bogen wie im Original, ohne Karte und ohne Autovervollständigung.
   - Die Auswertung gilt je Kategorie. Deine Route steht neben der Referenzroute, und du kannst jede Aufgabe selbst als „Ziel erreicht“ werten.
 - **Fortschritt:** sicher / wackelig / neu je Kategorie, „Schwache zuerst üben“, Verlauf der Probeprüfungen.
 - **Routen-Editor:** Schritte ändern und sortieren, Richtung setzen, Notiz ergänzen, als „geprüft“ markieren, Katalog exportieren.
-- **Meine Kataloge:** mehrere Kataloge auf einem Gerät, Lernstand und Merkliste je Katalog.
-- **Online-Kataloge:** öffentliche Liste (`/kataloge/`), Freischalten mit Code (`/freischalten/`), Katalog erstellen (`/erstellen/`), online bearbeiten (Straßen per Tippen samt ganzem Verlauf, Objekte als Punkt) und Versionen veröffentlichen (`/bearbeiten/`), Prüfung und Freigabe durch die Verwaltung (`/admin/`).
+- **Kataloge (`/katalog/`):** mehrere Kataloge auf einem Gerät, Lernstand und Merkliste je Katalog. Eigene Kataloge erstellen (`/erstellen/`) und auf dem Gerät bearbeiten (`/katalog/bearbeiten/`), exportieren oder online bereitstellen.
+- **Einstellungen (`/einstellungen/`):** Darstellung, Offline-Karte, Installation, Quellen.
+- **Online-Kataloge:** öffentliche Liste (`/kataloge/`), Freischalten mit Code (`/freischalten/`), online bearbeiten (Straßen per Tippen samt ganzem Verlauf, Objekte als Punkt) und Versionen veröffentlichen (`/bearbeiten/`), Prüfung und Freigabe durch die Verwaltung (`/admin/`).
 
 ### Bewertung
 
@@ -38,9 +40,10 @@ Die Logik liegt in `src/lib/grading.ts` und ist mit Tests abgesichert (`npm test
 ## Eigenen Katalog verwenden
 
 1. Katalogdatei erstellen: JSON im Format von [`src/data/demo-catalog.json`](src/data/demo-catalog.json), Schema in [`src/lib/schema.ts`](src/lib/schema.ts). Dateiname am besten `<name>.katalog.json`.
-2. In der App unter **Einstellungen → Katalog aus Datei einlesen** die Datei wählen. Fehler werden mit Eintrag und Feld angezeigt.
-3. Nach dem Einlesen ist der Katalog offline verfügbar. Änderungen aus dem Routen-Editor lassen sich wieder exportieren.
-4. Optional online bereitstellen: unter **Katalog erstellen** die Datei hochladen. Danach werden Kennung, Mitglieder-Code und Bearbeiter-Code einmalig angezeigt. Die Codes werden nur als Hash gespeichert und lassen sich nicht erneut anzeigen, nur ersetzen. Neue Kataloge sind privat. Öffentlich werden sie erst nach Antrag und Prüfung.
+   Alternativ in der App unter **Kataloge → Selbst erstellen** anlegen und bearbeiten.
+2. In der App unter **Kataloge → Datei einlesen** die Datei wählen. Fehler werden mit Eintrag und Feld angezeigt.
+3. Nach dem Einlesen ist der Katalog offline verfügbar und unter **Kataloge → Bearbeiten** änderbar. Änderungen lassen sich wieder exportieren.
+4. Optional online bereitstellen: im Katalog-Editor unter **Weitergeben → Online bereitstellen**. Spätere lokale Änderungen werden dort mit „Diesen Stand online veröffentlichen“ als neue Version übernommen. Danach werden Kennung, Mitglieder-Code und Bearbeiter-Code einmalig angezeigt. Die Codes werden nur als Hash gespeichert und lassen sich nicht erneut anzeigen, nur ersetzen. Neue Kataloge sind privat. Öffentlich werden sie erst nach Antrag und Prüfung.
 
 Wichtig:
 

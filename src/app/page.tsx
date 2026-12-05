@@ -38,7 +38,7 @@ export default function Lookup() {
     <div>
       {catalog.demo && (
         <p className="mb-4 border-l-4 border-warn pl-3 text-[15px]">
-          Du siehst den <strong>Demo-Katalog</strong> mit frei gewählten Beispielzielen. Den Katalog deiner Feuerwehr findest
+          Du siehst den <strong>Demo-Katalog</strong> mit frei gewählten Beispielzielen. Den Katalog deiner Organisation findest
           du unter{" "}
           <Link href="/kataloge/" className="underline underline-offset-2">
             öffentliche Kataloge
@@ -49,7 +49,7 @@ export default function Lookup() {
           </Link>{" "}
           oder als Datei unter{" "}
           <Link href="/katalog/" className="underline underline-offset-2">
-            Einstellungen
+            Kataloge
           </Link>
           .
         </p>
