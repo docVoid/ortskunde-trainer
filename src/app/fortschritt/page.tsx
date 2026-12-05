@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useAppData } from "@/components/AppData";
+import { EmptyCatalogNotice } from "@/components/catalogs/EmptyCatalogNotice";
 import { Button, ButtonLink } from "@/components/Controls";
 import { CategoryBadge } from "@/components/Category";
 import { cardId, masteryOf, type Mastery, type Exercise } from "@/lib/leitner";
@@ -11,6 +12,11 @@ import { isSuitable, EXERCISES } from "@/lib/exercises";
 import { entryPath } from "@/lib/paths";
 
 const MASTERY_LABEL: Record<Mastery, string> = { solid: "sicher", shaky: "wackelig", unseen: "neu" };
+
+function practiceHint(weakCount: number, unseenCount: number): string {
+  if (weakCount) return `${weakCount} wackelige Einträge, die kommen zuerst.`;
+  return unseenCount ? "Noch nichts wackelig. Es geht mit neuen Einträgen weiter." : "Alles sicher.";
+}
 
 export default function Progress() {
   const { catalog, cards, examHistory, clearProgress } = useAppData();
@@ -81,13 +87,11 @@ export default function Progress() {
         </ButtonLink>
         <ButtonLink href="/lernen/fahrt/">Fahrt üben</ButtonLink>
       </div>
-      <p className="mt-2 text-[15px] text-muted">
-        {weak.length
-          ? `${weak.length} wackelige Einträge, die kommen zuerst.`
-          : unseen.length
-            ? "Noch nichts wackelig. Es geht mit neuen Einträgen weiter."
-            : "Alles sicher."}
-      </p>
+      {catalog.entries.length === 0 ? (
+        <EmptyCatalogNotice className="mt-4" />
+      ) : (
+        <p className="mt-2 text-[15px] text-muted">{practiceHint(weak.length, unseen.length)}</p>
+      )}
 
       {weak.length > 0 && (
         <section className="mt-6">

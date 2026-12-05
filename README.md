@@ -4,7 +4,10 @@ Lern-Web-App für schriftliche Ortskundeprüfungen von Maschinistinnen und Masch
 
 > Maßgeblich sind immer die Unterlagen der eigenen Ausbildung.
 
-Der Trainer ist generisch. Im Repository liegt nur ein kleiner, frei gewählter **Demo-Katalog** mit zwölf Beispielzielen. Einen echten Prüfungskatalog liest man einmalig als Datei ein. Er wird nur im Browser gespeichert (IndexedDB) und nirgends hochgeladen.
+Der Trainer ist generisch. Im Repository liegt nur ein kleiner, frei gewählter **Demo-Katalog** mit zwölf Beispielzielen. Echte Kataloge kommen auf zwei Wegen auf das Gerät:
+
+- **Als Datei:** einmalig einlesen. Die Datei wird nur im Browser gespeichert (IndexedDB) und nirgends hochgeladen.
+- **Online:** Feuerwehren stellen einen Katalog bereit und pflegen ihn dort. Öffentliche Kataloge kann jeder abonnieren, private werden mit Kennung und Mitglieder-Code freigeschaltet. Auch online bezogene Kataloge liegen danach auf dem Gerät und funktionieren offline. Mit Verbindung prüft die App auf neue Versionen.
 
 <!-- TODO Screenshots (nur Demo-Daten): docs/nachschlagen.png, docs/fahrt.png, docs/pruefung.png -->
 
@@ -21,6 +24,8 @@ Der Trainer ist generisch. Im Repository liegt nur ein kleiner, frei gewählter 
   - Die Auswertung gilt je Kategorie. Deine Route steht neben der Referenzroute, und du kannst jede Aufgabe selbst als „Ziel erreicht“ werten.
 - **Fortschritt:** sicher / wackelig / neu je Kategorie, „Schwache zuerst üben“, Verlauf der Probeprüfungen.
 - **Routen-Editor:** Schritte ändern und sortieren, Richtung setzen, Notiz ergänzen, als „geprüft“ markieren, Katalog exportieren.
+- **Meine Kataloge:** mehrere Kataloge auf einem Gerät, Lernstand und Merkliste je Katalog.
+- **Online-Kataloge:** öffentliche Liste (`/kataloge/`), Freischalten mit Code (`/freischalten/`), Katalog erstellen (`/erstellen/`), online bearbeiten (Straßen per Tippen samt ganzem Verlauf, Objekte als Punkt) und Versionen veröffentlichen (`/bearbeiten/`), Prüfung und Freigabe durch die Verwaltung (`/admin/`).
 
 ### Bewertung
 
@@ -33,8 +38,9 @@ Die Logik liegt in `src/lib/grading.ts` und ist mit Tests abgesichert (`npm test
 ## Eigenen Katalog verwenden
 
 1. Katalogdatei erstellen: JSON im Format von [`src/data/demo-catalog.json`](src/data/demo-catalog.json), Schema in [`src/lib/schema.ts`](src/lib/schema.ts). Dateiname am besten `<name>.katalog.json`.
-2. In der App unter **Einstellungen → Eigenen Katalog einlesen** die Datei wählen. Fehler werden mit Eintrag und Feld angezeigt.
+2. In der App unter **Einstellungen → Katalog aus Datei einlesen** die Datei wählen. Fehler werden mit Eintrag und Feld angezeigt.
 3. Nach dem Einlesen ist der Katalog offline verfügbar. Änderungen aus dem Routen-Editor lassen sich wieder exportieren.
+4. Optional online bereitstellen: unter **Katalog erstellen** die Datei hochladen. Danach werden Kennung, Mitglieder-Code und Bearbeiter-Code einmalig angezeigt. Die Codes werden nur als Hash gespeichert und lassen sich nicht erneut anzeigen, nur ersetzen. Neue Kataloge sind privat. Öffentlich werden sie erst nach Antrag und Prüfung.
 
 Wichtig:
 
@@ -58,25 +64,42 @@ Wichtig:
 
 ```bash
 npm install
-npm run dev      # Entwicklungsserver auf http://localhost:3000
-npm test         # Tests (Vitest)
-npm run build    # statischer Export nach out/ inkl. Service Worker
+npm run setup-env   # erzeugt .env.local mit zufälligen Secrets (überschreibt nichts)
+npm run db:up       # lokales Postgres per Docker (z. B. Rancher Desktop)
+npm run db:migrate  # Tabellen anlegen
+npm run dev         # Entwicklungsserver auf http://localhost:3000
+npm test            # Tests (Jest)
+npm run build       # Build
+npm start           # Build ausführen auf http://localhost:3100
+npm run db:down     # Datenbank stoppen
 ```
+
+Das Admin-Passwort für `/admin/` steht als `ADMIN_PASSWORD` in `.env.local` und lässt sich dort ändern. `.env.local` ist per `.gitignore` ausgeschlossen. Welche Variablen nötig sind, zeigt `.env.example`.
+
+Ohne Datenbank laufen alle Lern- und Offline-Funktionen weiter. Nur die Online-Kataloge brauchen sie. Die Tests nutzen PGlite (Postgres im Prozess) und brauchen keine laufende Datenbank.
 
 Technik:
 
-- Next.js (App Router, statischer Export), TypeScript, Tailwind CSS
+- Next.js (App Router), TypeScript, Tailwind CSS. Die Seiten werden statisch vorgerendert, die API unter `/api` läuft als Route Handler.
+- Postgres über `pg` (lokal Docker, gehostet z. B. Neon)
 - MapLibre GL
-- zod für das Katalogformat, idb-keyval für den lokalen Speicher
-- Kein Server, keine Datenbank, kein Login, kein Tracking
+- zod für das Katalogformat und die API, idb-keyval für den lokalen Speicher
+- Kein Tracking. Lernende brauchen kein Konto. Bearbeitende melden sich mit dem Bearbeiter-Code an, die Verwaltung mit einem Passwort.
 
-Der Service Worker (`scripts/sw-template.js`) wird beim Build mit der Liste aller Dateien erzeugt.
+Der Service Worker wird unter `/sw.js` aus `src/service-worker/sw-template.js` erzeugt. Er speichert alle Seiten und Dateien der App vor, damit sie offline funktioniert. API-Anfragen gehen immer ans Netz.
 
 Den Demo-Katalog erzeugt `node scripts/demo-catalog.mjs`. Das Skript fragt OpenStreetMap schonend und mit Cache ab (Overpass, OSRM).
 
 ### Offline-Karte
 
-Online nutzt die App basemap.de Web Vektor. Ohne Verbindung (oder wenn basemap.de nicht erreichbar ist) nutzt sie einen eigenen Kartenausschnitt auf OpenStreetMap-Basis unter `public/offline-map/`. `npm run offline-map` lädt ihn aus dem aktuellen [Protomaps](https://protomaps.com)-Build. Ausschnitt und Zoomstufen stehen in `scripts/download-map.mjs` (`BOUNDS`, `MAXZOOM`). Er ist nicht im Repository. In der App speichert **Einstellungen → Offline-Karte speichern** ihn auf dem Gerät. `tile.openstreetmap.org` wird nicht verwendet.
+Online nutzt die App basemap.de Web Vektor. Ohne Verbindung (oder wenn basemap.de nicht erreichbar ist) nutzt sie einen eigenen Kartenausschnitt auf OpenStreetMap-Basis unter `public/offline-map/`. `npm run offline-map` lädt ihn aus dem aktuellen [Protomaps](https://protomaps.com)-Build. Der Ausschnitt ergibt sich aus den Koordinaten eines Katalogs plus 2 km Rand (Standard: Demo-Katalog):
+
+```bash
+npm run offline-map -- --catalog privat/stadt.katalog.json --label "Musterstadt"
+npm run offline-map -- --bounds 9.90,48.36,10.05,48.43 --label "Ulm"
+```
+
+Die Zoomstufen stehen in `scripts/download-map.mjs` (`MAXZOOM`). Er ist nicht im Repository. In der App speichert **Einstellungen → Offline-Karte speichern** ihn auf dem Gerät. `tile.openstreetmap.org` wird nicht verwendet.
 
 ### Anfahrten berechnen
 
@@ -88,5 +111,6 @@ Die Skripte berechnen Anfahrten mit OSRM. Richtungen gelten aus Sicht des Fahrer
 - **Online-Karte:** basemap.de Web Vektor, © GeoBasis-DE / [BKG](https://www.bkg.bund.de) (Jahr des Datenbezugs), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Die Darstellung ist verändert: Beschriftungen werden für Übungen ausgeblendet, Ziele hervorgehoben.
 - **Straßenverläufe, Objekte und Routing-Vorschläge im Demo-Katalog:** © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), ODbL 1.0. Routen berechnet mit [OSRM](https://project-osrm.org).
 - **Offline-Karte:** OpenStreetMap-Daten (ODbL), aufbereitet mit [Protomaps](https://protomaps.com). Schrift Noto Sans (SIL Open Font License).
+- **Straßenverläufe aus dem Online-Editor:** Beim Anlegen einer Straße wird ihr Verlauf aus der angezeigten Karte übernommen, online aus basemap.de Web Vektor (© GeoBasis-DE / BKG, CC BY 4.0), offline aus den OpenStreetMap-Daten der Offline-Karte (ODbL).
 - **Gegenprüfung der Routen:** [Valhalla](https://valhalla.github.io/valhalla/) auf dem Server der FOSSGIS e.V.
 - **Schriften:** Barlow und Barlow Condensed, SIL Open Font License 1.1 (über `@fontsource`, selbst gehostet).

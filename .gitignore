@@ -1,19 +1,17 @@
 privat/
+*.katalog.json
+*.zugang.txt
 
 node_modules/
 .next/
-out/
 coverage/
 *.tsbuildinfo
 next-env.d.ts
 
-public/sw.js
-public/sw.js.map
-public/swe-worker-*.js
-
 .cache/
 
 .env*
+!.env.example
 .vercel
 .DS_Store
 Thumbs.db
@@ -23,3 +21,4 @@ public/maplibre/
 
 
 public/offline-map/
+out/

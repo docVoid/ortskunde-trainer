@@ -5,6 +5,7 @@ import type { GeoJSONSource, LayerSpecification, Map as MlMap, StyleSpecificatio
 import { bounds } from "@/lib/geo";
 import { mapSource, attribution } from "@/lib/mapStyle";
 import type { Geometry, LngLat } from "@/lib/schema";
+import { pickStreet, type StreetPick } from "@/lib/streetPicking";
 
 export interface MapViewProps {
   target?: Geometry | null;
@@ -14,13 +15,15 @@ export interface MapViewProps {
   hideTarget?: boolean;
   view?: { center: LngLat; zoom: number };
   onMapClick?: (p: LngLat) => void;
+  onStreetPick?: (pick: StreetPick) => void;
   heightClass?: string;
   ariaLabel: string;
 }
 
 const EMPTY_COLLECTION = { type: "FeatureCollection" as const, features: [] };
 
-const ULM_CENTER: LngLat = [9.99, 48.4];
+const GERMANY_CENTER: LngLat = [10.45, 51.16];
+const OVERVIEW_ZOOM = 5.5;
 const START_ZOOM = 12.5;
 const LOAD_TIMEOUT_MS = 15_000;
 const TARGET_RED = "#a8261d";
@@ -95,6 +98,7 @@ export function MapView({
   hideTarget = false,
   view,
   onMapClick,
+  onStreetPick,
   heightClass = "h-72",
   ariaLabel,
 }: MapViewProps) {
@@ -106,6 +110,8 @@ export function MapView({
   const [forceOffline, setForceOffline] = useState(false);
   const clickRef = useRef(onMapClick);
   clickRef.current = onMapClick;
+  const streetPickRef = useRef(onStreetPick);
+  streetPickRef.current = onStreetPick;
 
   useEffect(() => {
     let cancelled = false;
@@ -123,8 +129,8 @@ export function MapView({
       map = new ml.Map({
         container: container.current,
         style: source.style as string | StyleSpecification,
-        center: view?.center ?? ULM_CENTER,
-        zoom: view?.zoom ?? START_ZOOM,
+        center: view?.center ?? start ?? GERMANY_CENTER,
+        zoom: view?.zoom ?? (start ? START_ZOOM : OVERVIEW_ZOOM),
         attributionControl: { compact: false, customAttribution: attribution(source.kind) },
         dragRotate: false,
         pitchWithRotate: false,
@@ -149,7 +155,11 @@ export function MapView({
         addOverlayLayers(map);
         setReady(true);
       });
-      map.on("click", (e) => clickRef.current?.([e.lngLat.lng, e.lngLat.lat]));
+      map.on("click", (e) => {
+        if (!map) return;
+        if (streetPickRef.current) streetPickRef.current(pickStreet(map, [e.point.x, e.point.y]));
+        else clickRef.current?.([e.lngLat.lng, e.lngLat.lat]);
+      });
       mapRef.current = map;
     })();
     return () => {

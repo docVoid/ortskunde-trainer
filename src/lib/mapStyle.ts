@@ -1,4 +1,5 @@
 import type { StyleSpecification } from "maplibre-gl";
+import type { BoundingBox } from "./catalogBounds";
 
 export const BASEMAP_STYLE = "https://sgx.geodatenzentrum.de/gdz_basemapde_vektor/styles/bm_web_col.json";
 export const OFFLINE_STYLE = "/offline-map/style.json";
@@ -38,8 +39,28 @@ export async function mapSource(forceOffline = false): Promise<{ kind: MapSource
   return style ? { kind: "offline", style } : null;
 }
 
+export interface OfflineMapManifest {
+  files: string[];
+  region?: { label: string; bounds: BoundingBox };
+  bytes?: number;
+}
+
+export interface OfflineMapStatus {
+  saved: number;
+  total: number;
+  region?: OfflineMapManifest["region"];
+  bytes?: number;
+}
+
+async function offlineManifest(): Promise<OfflineMapManifest | null> {
+  const response = await fetch(OFFLINE_FILES);
+  return response.ok ? ((await response.json()) as OfflineMapManifest) : null;
+}
+
 export async function saveOfflineMap(progress: (share: number) => void): Promise<number> {
-  const { files } = (await (await fetch(OFFLINE_FILES)).json()) as { files: string[] };
+  const manifest = await offlineManifest();
+  if (!manifest) throw new Error("Offline map manifest unavailable");
+  const { files } = manifest;
   const cache = await caches.open(OFFLINE_CACHE);
   let done = 0;
   let i = 0;
@@ -57,15 +78,14 @@ export async function saveOfflineMap(progress: (share: number) => void): Promise
   return files.length;
 }
 
-export async function offlineMapStatus(): Promise<{ saved: number; total: number } | null> {
+export async function offlineMapStatus(): Promise<OfflineMapStatus | null> {
   try {
     if (typeof caches === "undefined") return null;
-    const r = await fetch(OFFLINE_FILES);
-    if (!r.ok) return null;
-    const { files } = (await r.json()) as { files: string[] };
+    const manifest = await offlineManifest();
+    if (!manifest) return null;
     const cache = await caches.open(OFFLINE_CACHE);
     const keys = new Set((await cache.keys()).map((k) => new URL(k.url).pathname));
-    return { saved: files.filter((d) => keys.has(d)).length, total: files.length };
+    return { saved: manifest.files.filter((d) => keys.has(d)).length, total: manifest.files.length, region: manifest.region, bytes: manifest.bytes };
   } catch {
     return null;
   }

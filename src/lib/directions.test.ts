@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "@jest/globals";
 // @ts-expect-error Skript ohne Typen
 import { osrmToSteps, directionFrom } from "../../scripts/osm.mjs";
 

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "@jest/globals";
 import { examRulesSchema, type Entry, type Category } from "./schema";
 import { shuffle, drawExam, seededRandom } from "./draw";
 

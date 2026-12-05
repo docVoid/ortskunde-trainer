@@ -115,7 +115,7 @@ export const catalogSchema = z
       point: lngLat,
     }),
     rules: examRulesSchema.default(DEFAULT_RULES),
-    entries: z.array(entrySchema).min(1, "Der Katalog enthält keine Einträge."),
+    entries: z.array(entrySchema),
   })
   .superRefine((k, ctx) => {
     const ids = new Set<string>();

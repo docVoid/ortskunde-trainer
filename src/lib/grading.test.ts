@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "@jest/globals";
 import { gradeTask, longestGap, alignRows, evaluateExam, type Row } from "./grading";
 import { examRulesSchema, type Entry, type Step } from "./schema";
 

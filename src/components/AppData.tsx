@@ -1,25 +1,22 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import rawDemo from "@/data/demo-catalog.json";
+import { useCatalogs } from "@/components/catalogs/CatalogProvider";
+import { progressPrefix } from "@/lib/catalogLibrary";
+import { examHistoryOf, withExamResult } from "@/lib/examHistory";
 import { answerCard, cardId, newCard, type Card, type Exercise } from "@/lib/leitner";
-import { catalogSchema, type Entry, type Catalog } from "@/lib/schema";
+import type { Entry, Catalog } from "@/lib/schema";
 import {
   load,
-  removeKey,
   save,
   DEFAULT_SETTINGS,
   type Settings,
   type ExamHistoryEntry,
 } from "@/lib/storage";
 
-export const DEMO_CATALOG: Catalog = catalogSchema.parse(rawDemo);
-
 interface AppDataValue {
   loaded: boolean;
   catalog: Catalog;
-  setCatalog: (k: Catalog) => Promise<void>;
-  resetToDemo: () => Promise<void>;
   updateEntry: (e: Entry) => Promise<void>;
   entry: (id: string) => Entry | undefined;
 
@@ -39,41 +36,33 @@ interface AppDataValue {
 
 const Ctx = createContext<AppDataValue | null>(null);
 
-function prefix(k: Catalog) {
-  return k.demo ? "demo" : `k:${k.name}`;
-}
-
 export function AppDataProvider({ children }: { children: React.ReactNode }) {
-  const [loaded, setLoaded] = useState(false);
-  const [catalog, setCatalogState] = useState<Catalog>(DEMO_CATALOG);
+  const { loaded: catalogsLoaded, active, editActiveCatalog } = useCatalogs();
+  const catalog = active.catalog;
+  const [storageLoaded, setStorageLoaded] = useState(false);
   const [allCards, setAllCards] = useState<Record<string, Card>>({});
   const [allBookmarks, setAllBookmarks] = useState<Record<string, string[]>>({});
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
-  const [examHistory, setExamHistory] = useState<ExamHistoryEntry[]>([]);
+  const [allExamHistory, setAllExamHistory] = useState<ExamHistoryEntry[]>([]);
 
   useEffect(() => {
-    let active = true;
+    let mounted = true;
     (async () => {
-      const [k, storedCards, m, e, v] = await Promise.all([
-        load<unknown>("catalog"),
+      const [storedCards, m, e, v] = await Promise.all([
         load<Record<string, Card>>("cards"),
         load<Record<string, string[]>>("bookmarks"),
         load<Settings>("settings"),
         load<ExamHistoryEntry[]>("history"),
       ]);
-      if (!active) return;
-      if (k) {
-        const r = catalogSchema.safeParse(k);
-        if (r.success) setCatalogState(r.data);
-      }
+      if (!mounted) return;
       if (storedCards) setAllCards(storedCards);
       if (m && !Array.isArray(m)) setAllBookmarks(m);
       if (e) setSettings({ ...DEFAULT_SETTINGS, ...e });
-      if (v) setExamHistory(v);
-      setLoaded(true);
+      if (v) setAllExamHistory(v);
+      setStorageLoaded(true);
     })();
     return () => {
-      active = false;
+      mounted = false;
     };
   }, []);
 
@@ -94,7 +83,8 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
     return () => mq.removeEventListener("change", apply);
   }, [settings.theme]);
 
-  const p = prefix(catalog);
+  const loaded = catalogsLoaded && storageLoaded;
+  const p = progressPrefix(active);
 
   const cards = useMemo(() => {
     const r: Record<string, Card> = {};
@@ -106,23 +96,9 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
 
   const bookmarks = allBookmarks[p] ?? [];
 
-  const setCatalog = useCallback(async (k: Catalog) => {
-    setCatalogState(k);
-    await save("catalog", k);
-  }, []);
-
-  const resetToDemo = useCallback(async () => {
-    setCatalogState(DEMO_CATALOG);
-    await removeKey("catalog");
-  }, []);
-
   const updateEntry = useCallback(
-    async (e: Entry) => {
-      const created: Catalog = { ...catalog, entries: catalog.entries.map((x) => (x.id === e.id ? e : x)) };
-      setCatalogState(created);
-      await save("catalog", created);
-    },
-    [catalog],
+    (e: Entry) => editActiveCatalog({ ...catalog, entries: catalog.entries.map((x) => (x.id === e.id ? e : x)) }),
+    [catalog, editActiveCatalog],
   );
 
   const entry = useCallback((id: string) => catalog.entries.find((e) => e.id === id), [catalog]);
@@ -168,19 +144,22 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  const addExamResult = useCallback((v: ExamHistoryEntry) => {
-    setExamHistory((previous) => {
-      const created = [v, ...previous].slice(0, 50);
-      void save("history", created);
-      return created;
-    });
-  }, []);
+  const examHistory = useMemo(() => examHistoryOf(allExamHistory, p), [allExamHistory, p]);
+
+  const addExamResult = useCallback(
+    (v: ExamHistoryEntry) => {
+      setAllExamHistory((previous) => {
+        const created = withExamResult(previous, v, p);
+        void save("history", created);
+        return created;
+      });
+    },
+    [p],
+  );
 
   const value: AppDataValue = {
     loaded,
     catalog,
-    setCatalog,
-    resetToDemo,
     updateEntry,
     entry,
     cards,
@@ -199,6 +178,6 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
 
 export function useAppData(): AppDataValue {
   const w = useContext(Ctx);
-  if (!w) throw new Error("useAppDaten außerhalb von AppDatenProvider");
+  if (!w) throw new Error("useAppData outside of AppDataProvider");
   return w;
 }

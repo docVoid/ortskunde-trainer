@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useAppData } from "@/components/AppData";
+import { EmptyCatalogNotice } from "@/components/catalogs/EmptyCatalogNotice";
 import { Button, Checkbox } from "@/components/Controls";
 import { CategoryBadge } from "@/components/Category";
 import { Evaluation } from "@/components/exam/Evaluation";
@@ -87,7 +88,9 @@ export default function Exam() {
           <li>Jede Kategorie muss für sich bestanden sein.</li>
         </ul>
 
-        {preview.tooFew.length > 0 && (
+        {catalog.entries.length === 0 && <EmptyCatalogNotice className="mt-4" />}
+
+        {catalog.entries.length > 0 && preview.tooFew.length > 0 && (
           <p className="mt-4 border-l-4 border-warn pl-3 text-[15px]">
             Der Katalog ist kleiner als die Prüfung verlangt (
             {preview.tooFew.map((z) => `${z.available} statt ${z.required} ${CATEGORY_LABEL[z.category]}`).join(", ")}
@@ -99,7 +102,7 @@ export default function Exam() {
           Ortsteil im Bogen anzeigen
         </Checkbox>
 
-        <Button kind="primary" className="mt-6 w-full sm:w-auto" onClick={startExam}>
+        <Button kind="primary" className="mt-6 w-full sm:w-auto" disabled={catalog.entries.length === 0} onClick={startExam}>
           Prüfung starten
         </Button>
       </div>

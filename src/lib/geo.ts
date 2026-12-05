@@ -1,3 +1,4 @@
+import { boundingBox, geometryPoints } from "./catalogBounds";
 import type { Geometry, LngLat } from "./schema";
 
 const EARTH_RADIUS = 6_371_000;
@@ -33,15 +34,8 @@ export function distanceTo(p: LngLat, g: Geometry): number {
 }
 
 export function bounds(gs: Geometry[]): [LngLat, LngLat] | null {
-  const pts = gs.flatMap((g) =>
-    g.type === "Point" ? [g.coordinates] : g.type === "LineString" ? g.coordinates : g.coordinates.flat(),
-  );
-  if (pts.length === 0) return null;
-  let w = Infinity, s = Infinity, o = -Infinity, n = -Infinity;
-  for (const [x, y] of pts) {
-    w = Math.min(w, x); s = Math.min(s, y); o = Math.max(o, x); n = Math.max(n, y);
-  }
-  return [[w, s], [o, n]];
+  const box = boundingBox(gs.flatMap(geometryPoints));
+  return box ? [[box[0], box[1]], [box[2], box[3]]] : null;
 }
 
 const HIT_RADIUS_METERS = 150;

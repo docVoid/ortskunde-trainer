@@ -23,9 +23,10 @@ export interface ExamHistoryEntry {
   date: number;
   passed: boolean;
   result: Record<string, { correct: number; asked: number }>;
+  catalog?: string;
 }
 
-type StorageKey = "catalog" | "cards" | "bookmarks" | "settings" | "history";
+type StorageKey = "catalog" | "catalogs" | "activeCatalog" | "drafts" | "cards" | "bookmarks" | "settings" | "history";
 
 export async function load<T>(k: StorageKey): Promise<T | undefined> {
   if (!browserStore) return undefined;
