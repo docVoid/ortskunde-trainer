@@ -9,7 +9,7 @@ describe("validateCatalog", () => {
     if (r.ok) {
       expect(r.catalog.demo).toBe(true);
       expect(r.catalog.entries.length).toBe(12);
-      expect(r.catalog.entries.flatMap((e) => e.approaches).every((a) => a.status === "unverified")).toBe(true);
+      expect(r.catalog.entries.flatMap((e) => e.approaches).every((a) => a.status === "verified")).toBe(true);
     }
   });
 

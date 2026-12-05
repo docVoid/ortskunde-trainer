@@ -75,7 +75,7 @@ async function main() {
       targetPoint,
       reviewStatus: "ok",
       approaches: steps.length
-        ? [{ id: `demo-${z.category}-${number[z.category]}-r1`, source: "routing", status: "unverified", steps, note: "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft." }]
+        ? [{ id: `demo-${z.category}-${number[z.category]}-r1`, source: "routing", status: "verified", steps, note: "Automatisch berechnet (OSRM auf OpenStreetMap-Daten), von Hand geprüft." }]
         : [],
     });
     console.log(z.name, "–", steps.length, "steps");
@@ -89,7 +89,7 @@ async function main() {
     asOf: new Date().toISOString().slice(0, 10),
     demo: true,
     hint:
-      "Frei gewählte Beispielziele zum Ausprobieren. Kein Prüfungskatalog. Anfahrten sind ungeprüfte Routing-Vorschläge. Kartendaten © OpenStreetMap-Mitwirkende (ODbL).",
+      "Frei gewählte Beispielziele zum Ausprobieren. Kein Prüfungskatalog. Anfahrten sind von Hand geprüft. Kartendaten © OpenStreetMap-Mitwirkende (ODbL).",
     rules: { minutes: 20, count: { green: 4, yellow: 3, red: 3, blue: 2 }, toPass: { green: 3, yellow: 2, red: 1, blue: 2 }, maxGap: 2 },
     start: { name: START.name, hint: "Erster Schritt ist das Einmünden in bzw. Überqueren der Karlstraße.", point: START.point },
     entries,

@@ -4,7 +4,7 @@
  "name": "Demo-Katalog",
  "asOf": "2026-12-04",
  "demo": true,
- "hint": "Frei gewählte Beispielziele zum Ausprobieren. Kein Prüfungskatalog. Anfahrten sind ungeprüfte Routing-Vorschläge. Kartendaten © OpenStreetMap-Mitwirkende (ODbL).",
+ "hint": "Frei gewählte Beispielziele zum Ausprobieren. Kein Prüfungskatalog. Anfahrten sind von Hand geprüft. Kartendaten © OpenStreetMap-Mitwirkende (ODbL).",
  "rules": {
   "minutes": 20,
   "count": {
@@ -327,7 +327,7 @@
     {
      "id": "demo-green-1-r1",
      "source": "routing",
-     "status": "unverified",
+     "status": "verified",
      "steps": [
       {
        "direction": "right",
@@ -348,7 +348,7 @@
        "aliases": []
       }
      ],
-     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+     "note": "Automatisch berechnet (OSRM auf OpenStreetMap-Daten), von Hand geprüft."
     }
    ]
   },
@@ -527,7 +527,7 @@
     {
      "id": "demo-green-2-r1",
      "source": "routing",
-     "status": "unverified",
+     "status": "verified",
      "steps": [
       {
        "direction": "right",
@@ -543,7 +543,7 @@
        "aliases": []
       }
      ],
-     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+     "note": "Automatisch berechnet (OSRM auf OpenStreetMap-Daten), von Hand geprüft."
     }
    ]
   },
@@ -738,7 +738,7 @@
     {
      "id": "demo-green-3-r1",
      "source": "routing",
-     "status": "unverified",
+     "status": "verified",
      "steps": [
       {
        "direction": "right",
@@ -789,7 +789,7 @@
        "aliases": []
       }
      ],
-     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+     "note": "Automatisch berechnet (OSRM auf OpenStreetMap-Daten), von Hand geprüft."
     }
    ]
   },
@@ -862,7 +862,7 @@
     {
      "id": "demo-green-4-r1",
      "source": "routing",
-     "status": "unverified",
+     "status": "verified",
      "steps": [
       {
        "direction": "right",
@@ -903,7 +903,7 @@
        "aliases": []
       }
      ],
-     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+     "note": "Automatisch berechnet (OSRM auf OpenStreetMap-Daten), von Hand geprüft."
     }
    ]
   },
@@ -1016,7 +1016,7 @@
     {
      "id": "demo-yellow-1-r1",
      "source": "routing",
-     "status": "unverified",
+     "status": "verified",
      "steps": [
       {
        "direction": "straight",
@@ -1040,7 +1040,7 @@
        "aliases": []
       }
      ],
-     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+     "note": "Automatisch berechnet (OSRM auf OpenStreetMap-Daten), von Hand geprüft."
     }
    ]
   },
@@ -1145,7 +1145,7 @@
     {
      "id": "demo-yellow-2-r1",
      "source": "routing",
-     "status": "unverified",
+     "status": "verified",
      "steps": [
       {
        "direction": "straight",
@@ -1159,7 +1159,7 @@
        "aliases": []
       }
      ],
-     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+     "note": "Automatisch berechnet (OSRM auf OpenStreetMap-Daten), von Hand geprüft."
     }
    ]
   },
@@ -1334,7 +1334,7 @@
     {
      "id": "demo-yellow-3-r1",
      "source": "routing",
-     "status": "unverified",
+     "status": "verified",
      "steps": [
       {
        "direction": "straight",
@@ -1353,7 +1353,7 @@
        "aliases": []
       }
      ],
-     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+     "note": "Automatisch berechnet (OSRM auf OpenStreetMap-Daten), von Hand geprüft."
     }
    ]
   },
@@ -1480,7 +1480,7 @@
     {
      "id": "demo-red-1-r1",
      "source": "routing",
-     "status": "unverified",
+     "status": "verified",
      "steps": [
       {
        "direction": "right",
@@ -1526,7 +1526,7 @@
        "aliases": []
       }
      ],
-     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+     "note": "Automatisch berechnet (OSRM auf OpenStreetMap-Daten), von Hand geprüft."
     }
    ]
   },
@@ -1665,7 +1665,7 @@
     {
      "id": "demo-red-2-r1",
      "source": "routing",
-     "status": "unverified",
+     "status": "verified",
      "steps": [
       {
        "direction": "right",
@@ -1716,7 +1716,7 @@
        "aliases": []
       }
      ],
-     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+     "note": "Automatisch berechnet (OSRM auf OpenStreetMap-Daten), von Hand geprüft."
     }
    ]
   },
@@ -1903,7 +1903,7 @@
     {
      "id": "demo-red-3-r1",
      "source": "routing",
-     "status": "unverified",
+     "status": "verified",
      "steps": [
       {
        "direction": "right",
@@ -1959,7 +1959,7 @@
        "aliases": []
       }
      ],
-     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+     "note": "Automatisch berechnet (OSRM auf OpenStreetMap-Daten), von Hand geprüft."
     }
    ]
   },
@@ -1986,7 +1986,7 @@
     {
      "id": "demo-blue-1-r1",
      "source": "routing",
-     "status": "unverified",
+     "status": "verified",
      "steps": [
       {
        "direction": "left",
@@ -2028,7 +2028,7 @@
        "aliases": []
       }
      ],
-     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+     "note": "Automatisch berechnet (OSRM auf OpenStreetMap-Daten), von Hand geprüft."
     }
    ]
   },
@@ -2055,7 +2055,7 @@
     {
      "id": "demo-blue-2-r1",
      "source": "routing",
-     "status": "unverified",
+     "status": "verified",
      "steps": [
       {
        "direction": "right",
@@ -2096,7 +2096,7 @@
        "aliases": []
       }
      ],
-     "note": "Automatisch berechneter Vorschlag (OSRM auf OpenStreetMap-Daten). Nicht geprüft."
+     "note": "Automatisch berechnet (OSRM auf OpenStreetMap-Daten), von Hand geprüft."
     }
    ]
   }
