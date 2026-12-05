@@ -1,6 +1,19 @@
 import { describe, expect, it } from "@jest/globals";
 import { sampleCatalog } from "@/testing/catalogFixtures";
-import { canPlacePoint, createEmptyCatalog, createEntry, parseList, removedEntryIds, withCategory, withEntry, withoutEntry, withPoint } from "./catalogEditing";
+import {
+  createEmptyCatalog,
+  createEntry,
+  locationKindOf,
+  parseList,
+  removedEntryIds,
+  withCategory,
+  withEntry,
+  withoutEntry,
+  withoutGeometry,
+  withPoint,
+  withStreet,
+} from "./catalogEditing";
+import type { Geometry } from "./schema";
 import { catalogSchema } from "./schema";
 
 describe("catalog editing", () => {
@@ -44,12 +57,31 @@ describe("catalog editing", () => {
     expect(withCategory(catalog, entry, "green")).toBe(entry);
   });
 
-  it("places points only where no street line would be lost", () => {
-    const blank = createEntry(catalog, "green", 1);
-    expect(canPlacePoint(blank)).toBe(true);
-    expect(withPoint(blank, [10, 48]).geometry).toEqual({ type: "Point", coordinates: [10, 48] });
-    const line = { ...blank, geometry: { type: "LineString" as const, coordinates: [[10, 48], [10.1, 48.1]] as [number, number][] } };
-    expect(canPlacePoint(line)).toBe(false);
+  const westPart: Geometry = { type: "LineString", coordinates: [[10, 48], [10.001, 48]] };
+  const eastPart: Geometry = { type: "LineString", coordinates: [[10.001, 48], [10.002, 48]] };
+
+  it("derives the location kind from the geometry, else from the category", () => {
+    expect(locationKindOf(createEntry(catalog, "green", 1))).toBe("street");
+    expect(locationKindOf(createEntry(catalog, "blue", 1))).toBe("object");
+    expect(locationKindOf({ ...createEntry(catalog, "blue", 1), geometry: westPart })).toBe("street");
+    expect(locationKindOf(withPoint(createEntry(catalog, "green", 1), [10, 48]))).toBe("object");
+  });
+
+  it("takes over a picked street and names an unnamed entry after it", () => {
+    const street = withStreet(createEntry(catalog, "green", 1), "Hauptstraße", westPart);
+    expect(street.name).toBe("Hauptstraße");
+    expect(street.geometry).toEqual(westPart);
+    const named = withStreet({ ...createEntry(catalog, "green", 1), name: "Am Markt" }, "Hauptstraße", westPart);
+    expect(named.name).toBe("Am Markt");
+  });
+
+  it("adds further parts of the same street and replaces a different street", () => {
+    const street = withStreet(createEntry(catalog, "green", 1), "Hauptstraße", westPart);
+    const extended = withStreet(street, "Hauptstr.", eastPart);
+    expect(extended.geometry?.type).toBe("MultiLineString");
+    const replaced = withStreet(extended, "Bahnhofstraße", eastPart);
+    expect(replaced.geometry).toEqual(eastPart);
+    expect(withoutGeometry(replaced).geometry).toBeNull();
   });
 
   it("parses comma separated lists", () => {

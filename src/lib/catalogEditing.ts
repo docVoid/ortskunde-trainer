@@ -1,4 +1,6 @@
-import { DEFAULT_RULES, type Catalog, type Category, type Entry, type LngLat } from "./schema";
+import { normalize } from "./names";
+import { DEFAULT_RULES, type Catalog, type Category, type Entry, type Geometry, type LngLat } from "./schema";
+import { mergedLineGeometry } from "./streetGeometry";
 
 const NEW_ENTRY_NAME = "Neuer Eintrag";
 const ID_RADIX = 36;
@@ -61,8 +63,30 @@ export function withCategory(catalog: Catalog, entry: Entry, category: Category)
   return entry.category === category ? entry : { ...entry, category, number: nextNumber(catalog, category) };
 }
 
-export function canPlacePoint(entry: Entry): boolean {
-  return entry.geometry === null || entry.geometry.type === "Point";
+export type LocationKind = "street" | "object";
+
+const OBJECT_CATEGORY: Category = "blue";
+
+export function locationKindOf(entry: Entry): LocationKind {
+  if (entry.geometry) return entry.geometry.type === "Point" ? "object" : "street";
+  return entry.category === OBJECT_CATEGORY ? "object" : "street";
+}
+
+function isUnnamed(entry: Entry): boolean {
+  return entry.name.trim() === "" || entry.name === NEW_ENTRY_NAME;
+}
+
+function continuesStreet(entry: Entry, streetName: string): boolean {
+  return locationKindOf(entry) === "street" && entry.geometry !== null && normalize(entry.name) === normalize(streetName);
+}
+
+export function withStreet(entry: Entry, streetName: string, geometry: Geometry): Entry {
+  if (continuesStreet(entry, streetName)) return { ...entry, geometry: mergedLineGeometry(entry.geometry, geometry) };
+  return { ...entry, geometry, name: isUnnamed(entry) ? streetName : entry.name };
+}
+
+export function withoutGeometry(entry: Entry): Entry {
+  return { ...entry, geometry: null };
 }
 
 export function withPoint(entry: Entry, point: LngLat): Entry {

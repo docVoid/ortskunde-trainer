@@ -58,7 +58,7 @@ function SelectedEntry({ catalog, entry, onChange, onRemove }: { catalog: Catalo
     <div className="mt-5 border-t-2 border-ink pt-4">
       <h3 className="heading text-xl">{entry.name}</h3>
       <div className="mt-3">
-        <EntryForm catalog={catalog} entry={entry} onChange={onChange} />
+        <EntryForm key={entry.id} catalog={catalog} entry={entry} onChange={onChange} />
       </div>
       <h4 className="heading text-lg mt-6">Anfahrten</h4>
       <ApproachEditor key={entry.id} entry={entry} savedMessage={DRAFT_SAVED_MESSAGE} onSave={async (approaches) => onChange({ ...entry, approaches })} />

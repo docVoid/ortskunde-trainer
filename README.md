@@ -25,7 +25,7 @@ Der Trainer ist generisch. Im Repository liegt nur ein kleiner, frei gewählter 
 - **Fortschritt:** sicher / wackelig / neu je Kategorie, „Schwache zuerst üben“, Verlauf der Probeprüfungen.
 - **Routen-Editor:** Schritte ändern und sortieren, Richtung setzen, Notiz ergänzen, als „geprüft“ markieren, Katalog exportieren.
 - **Meine Kataloge:** mehrere Kataloge auf einem Gerät, Lernstand und Merkliste je Katalog.
-- **Online-Kataloge:** öffentliche Liste (`/kataloge/`), Freischalten mit Code (`/freischalten/`), Katalog erstellen (`/erstellen/`), online bearbeiten und Versionen veröffentlichen (`/bearbeiten/`), Prüfung und Freigabe durch die Verwaltung (`/admin/`).
+- **Online-Kataloge:** öffentliche Liste (`/kataloge/`), Freischalten mit Code (`/freischalten/`), Katalog erstellen (`/erstellen/`), online bearbeiten (Straßen per Tippen samt ganzem Verlauf, Objekte als Punkt) und Versionen veröffentlichen (`/bearbeiten/`), Prüfung und Freigabe durch die Verwaltung (`/admin/`).
 
 ### Bewertung
 
@@ -111,5 +111,6 @@ Die Skripte berechnen Anfahrten mit OSRM. Richtungen gelten aus Sicht des Fahrer
 - **Online-Karte:** basemap.de Web Vektor, © GeoBasis-DE / [BKG](https://www.bkg.bund.de) (Jahr des Datenbezugs), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Die Darstellung ist verändert: Beschriftungen werden für Übungen ausgeblendet, Ziele hervorgehoben.
 - **Straßenverläufe, Objekte und Routing-Vorschläge im Demo-Katalog:** © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), ODbL 1.0. Routen berechnet mit [OSRM](https://project-osrm.org).
 - **Offline-Karte:** OpenStreetMap-Daten (ODbL), aufbereitet mit [Protomaps](https://protomaps.com). Schrift Noto Sans (SIL Open Font License).
+- **Straßenverläufe aus dem Online-Editor:** Beim Anlegen einer Straße wird ihr Verlauf aus der angezeigten Karte übernommen, online aus basemap.de Web Vektor (© GeoBasis-DE / BKG, CC BY 4.0), offline aus den OpenStreetMap-Daten der Offline-Karte (ODbL).
 - **Gegenprüfung der Routen:** [Valhalla](https://valhalla.github.io/valhalla/) auf dem Server der FOSSGIS e.V.
 - **Schriften:** Barlow und Barlow Condensed, SIL Open Font License 1.1 (über `@fontsource`, selbst gehostet).

@@ -1,9 +1,9 @@
 "use client";
 
 import { useId } from "react";
-import { MapView } from "@/components/MapView";
 import { TextField } from "@/components/forms/TextField";
-import { canPlacePoint, parseList, withCategory, withPoint } from "@/lib/catalogEditing";
+import { parseList, withCategory } from "@/lib/catalogEditing";
+import { LocationPicker } from "./LocationPicker";
 import { CATEGORIES, CATEGORY_LABEL, type Catalog, type Category, type Entry } from "@/lib/schema";
 
 function CategorySelect({ value, onChange }: { value: Category; onChange: (category: Category) => void }) {
@@ -20,26 +20,6 @@ function CategorySelect({ value, onChange }: { value: Category; onChange: (categ
           </option>
         ))}
       </select>
-    </div>
-  );
-}
-
-function LocationPicker({ catalog, entry, onChange }: { catalog: Catalog; entry: Entry; onChange: (entry: Entry) => void }) {
-  const placeable = canPlacePoint(entry);
-  return (
-    <div>
-      <p className="text-[15px] font-semibold">Lage</p>
-      <p className="text-[14px] text-muted">
-        {placeable
-          ? "Auf die Karte tippen, um die Lage als Punkt zu setzen."
-          : "Der Straßenverlauf kommt aus der Katalogdatei und wird hier nur angezeigt."}
-      </p>
-      <MapView
-        target={entry.geometry}
-        start={catalog.start.point}
-        onMapClick={placeable ? (point) => onChange(withPoint(entry, point)) : undefined}
-        ariaLabel={`Lage von ${entry.name}`}
-      />
     </div>
   );
 }

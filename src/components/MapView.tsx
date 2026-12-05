@@ -5,6 +5,7 @@ import type { GeoJSONSource, LayerSpecification, Map as MlMap, StyleSpecificatio
 import { bounds } from "@/lib/geo";
 import { mapSource, attribution } from "@/lib/mapStyle";
 import type { Geometry, LngLat } from "@/lib/schema";
+import { pickStreet, type StreetPick } from "@/lib/streetPicking";
 
 export interface MapViewProps {
   target?: Geometry | null;
@@ -14,6 +15,7 @@ export interface MapViewProps {
   hideTarget?: boolean;
   view?: { center: LngLat; zoom: number };
   onMapClick?: (p: LngLat) => void;
+  onStreetPick?: (pick: StreetPick) => void;
   heightClass?: string;
   ariaLabel: string;
 }
@@ -96,6 +98,7 @@ export function MapView({
   hideTarget = false,
   view,
   onMapClick,
+  onStreetPick,
   heightClass = "h-72",
   ariaLabel,
 }: MapViewProps) {
@@ -107,6 +110,8 @@ export function MapView({
   const [forceOffline, setForceOffline] = useState(false);
   const clickRef = useRef(onMapClick);
   clickRef.current = onMapClick;
+  const streetPickRef = useRef(onStreetPick);
+  streetPickRef.current = onStreetPick;
 
   useEffect(() => {
     let cancelled = false;
@@ -150,7 +155,11 @@ export function MapView({
         addOverlayLayers(map);
         setReady(true);
       });
-      map.on("click", (e) => clickRef.current?.([e.lngLat.lng, e.lngLat.lat]));
+      map.on("click", (e) => {
+        if (!map) return;
+        if (streetPickRef.current) streetPickRef.current(pickStreet(map, [e.point.x, e.point.y]));
+        else clickRef.current?.([e.lngLat.lng, e.lngLat.lat]);
+      });
       mapRef.current = map;
     })();
     return () => {
