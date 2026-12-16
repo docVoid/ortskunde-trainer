@@ -7,6 +7,7 @@ import { useAppData } from "@/components/AppData";
 import { ProgressBar, Button, ButtonLink, Feedback } from "@/components/Controls";
 import { MapView } from "@/components/MapView";
 import { CategoryBadge } from "@/components/Category";
+import { catalogBounds } from "@/lib/catalogBounds";
 import { rateGuess, type GuessResult, type HitRating } from "@/lib/geo";
 import type { Exercise } from "@/lib/leitner";
 import { nameMatches } from "@/lib/names";
@@ -164,8 +165,6 @@ function CheckOrGiveUp({
   );
 }
 
-const ULM_VIEW = { center: [9.985, 48.4] as LngLat, zoom: 12 };
-
 const HIT_FEEDBACK: Record<HitRating, { kind: "correct" | "near" | "wrong"; text: string }> = {
   hit: { kind: "correct", text: "Richtig." },
   near: { kind: "near", text: "Knapp daneben." },
@@ -185,6 +184,8 @@ function guessFeedbackText(result: GuessResult): string {
 function WhereIsIt({ entry: e, onResult, onContinue, blind, allItems }: QuestionProps & { allItems: Entry[] }) {
   const [guess, setGuess] = useState<LngLat | null>(null);
   const [checked, setChecked] = useState<GuessResult | null>(null);
+  const { catalog } = useAppData();
+  const catalogArea = useMemo(() => catalogBounds(catalog), [catalog]);
 
   const check = () => {
     if (!guess || !e.geometry) return;
@@ -205,7 +206,7 @@ function WhereIsIt({ entry: e, onResult, onContinue, blind, allItems }: Question
           hideTarget={!checked}
           marker={guess}
           blind={blind && !checked}
-          view={ULM_VIEW}
+          area={catalogArea}
           onMapClick={checked ? undefined : setGuess}
           heightClass="h-[52vh]"
           ariaLabel="Karte ohne Beschriftung zum Antippen"

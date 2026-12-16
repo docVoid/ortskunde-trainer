@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { GeoJSONSource, LayerSpecification, Map as MlMap, StyleSpecification } from "maplibre-gl";
+import type { BoundingBox } from "@/lib/catalogBounds";
 import { bounds } from "@/lib/geo";
 import { mapSource, attribution } from "@/lib/mapStyle";
 import type { Geometry, LngLat } from "@/lib/schema";
@@ -13,7 +14,7 @@ export interface MapViewProps {
   start?: LngLat | null;
   blind?: boolean;
   hideTarget?: boolean;
-  view?: { center: LngLat; zoom: number };
+  area?: BoundingBox | null;
   onMapClick?: (p: LngLat) => void;
   onStreetPick?: (pick: StreetPick) => void;
   heightClass?: string;
@@ -25,6 +26,7 @@ const EMPTY_COLLECTION = { type: "FeatureCollection" as const, features: [] };
 const GERMANY_CENTER: LngLat = [10.45, 51.16];
 const OVERVIEW_ZOOM = 5.5;
 const START_ZOOM = 12.5;
+const AREA_FIT = { padding: 24, maxZoom: START_ZOOM };
 const LOAD_TIMEOUT_MS = 15_000;
 const TARGET_RED = "#a8261d";
 const START_BLACK = "#1b1a17";
@@ -96,7 +98,7 @@ export function MapView({
   start,
   blind = false,
   hideTarget = false,
-  view,
+  area,
   onMapClick,
   onStreetPick,
   heightClass = "h-72",
@@ -128,8 +130,9 @@ export function MapView({
       map = new ml.Map({
         container: container.current,
         style: source.style as string | StyleSpecification,
-        center: view?.center ?? start ?? GERMANY_CENTER,
-        zoom: view?.zoom ?? (start ? START_ZOOM : OVERVIEW_ZOOM),
+        center: start ?? GERMANY_CENTER,
+        zoom: start ? START_ZOOM : OVERVIEW_ZOOM,
+        ...(area && { bounds: area, fitBoundsOptions: AREA_FIT }),
         attributionControl: { compact: true, customAttribution: attribution(source.kind) },
         dragRotate: false,
         pitchWithRotate: false,
@@ -195,8 +198,8 @@ export function MapView({
     );
     const r = hideTarget ? null : bounds(visible);
     if (r) map.fitBounds(r, { padding: 48, maxZoom: 16.5, duration: 400 });
-    else if (view) map.jumpTo({ center: view.center, zoom: view.zoom });
-  }, [ready, target, hideTarget, view]);
+    else if (area) map.fitBounds(area, { ...AREA_FIT, duration: 0 });
+  }, [ready, target, hideTarget, area]);
 
   return (
     <div className={`relative ${heightClass} w-full border border-rule bg-surface`}>
