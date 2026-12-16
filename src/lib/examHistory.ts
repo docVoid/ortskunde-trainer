@@ -7,6 +7,7 @@ export function examHistoryOf(history: ExamHistoryEntry[], catalogPrefix: string
 }
 
 export function withExamResult(history: ExamHistoryEntry[], result: ExamHistoryEntry, catalogPrefix: string): ExamHistoryEntry[] {
-  const own = [{ ...result, catalog: catalogPrefix }, ...examHistoryOf(history, catalogPrefix)].slice(0, MAX_EXAM_HISTORY_PER_CATALOG);
+  const others = examHistoryOf(history, catalogPrefix).filter((entry) => entry.date !== result.date);
+  const own = [{ ...result, catalog: catalogPrefix }, ...others].slice(0, MAX_EXAM_HISTORY_PER_CATALOG);
   return [...own, ...history.filter((entry) => entry.catalog !== catalogPrefix)];
 }
