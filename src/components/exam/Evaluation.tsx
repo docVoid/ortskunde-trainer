@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, X } from "lucide-react";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useAppData } from "@/components/AppData";
 import { Button, ButtonLink, ToggleButton } from "@/components/Controls";
 import { CategoryBadge } from "@/components/Category";
@@ -9,6 +9,7 @@ import { DirectionPicker } from "@/components/DirectionPicker";
 import { StatusBadge } from "@/components/StepList";
 import { filledRows, gradeTask, evaluateExam, type TaskResult, type Row } from "@/lib/grading";
 import { MS_PER_MINUTE, type RunningExam } from "@/lib/exam";
+import { recordExamOutcomes } from "@/lib/examRecording";
 import type { Entry } from "@/lib/schema";
 
 interface Props {
@@ -18,7 +19,7 @@ interface Props {
 }
 
 export function Evaluation({ exam: p, update, created }: Props) {
-  const { entry, catalog, recordAnswer, addExamResult } = useAppData();
+  const { entry, catalog, cards, saveCards, addExamResult } = useAppData();
 
   const tasks = useMemo(
     () =>
@@ -40,16 +41,20 @@ export function Evaluation({ exam: p, update, created }: Props) {
 
   const duration = p.submittedAt ? Math.round((p.submittedAt - p.startedAt) / MS_PER_MINUTE) : 0;
 
-  const handleSave = () => {
-    if (p.saved) return;
-    tasks.forEach((a) => recordAnswer(a.e.id, "drive", a.fulfilled));
+  useEffect(() => {
+    const answeredAt = p.submittedAt ?? Date.now();
+    const outcomes = tasks.map((a) => ({ entryId: a.e.id, fulfilled: a.fulfilled }));
+    const recording = recordExamOutcomes(p, outcomes, cards, answeredAt);
+    if (!recording) return;
+    const { updatedCards, cardsBefore, recordedOutcomes } = recording;
+    saveCards(updatedCards);
     addExamResult({
-      date: p.submittedAt ?? Date.now(),
+      date: answeredAt,
       passed: total.passed,
       result: Object.fromEntries(total.categories.map((k) => [k.category, { correct: k.correct, asked: k.asked }])),
     });
-    update((previous) => ({ ...previous, saved: true }));
-  };
+    update((previous) => ({ ...previous, cardsBefore, recordedOutcomes }));
+  }, [tasks]);
 
   return (
     <div>
@@ -58,7 +63,7 @@ export function Evaluation({ exam: p, update, created }: Props) {
 
       <div className={`mt-4 border-l-4 pl-3 py-2 ${total.passed ? "border-ok" : "border-accent"}`} role="status">
         <p className={`heading text-2xl ${total.passed ? "text-ok" : "text-accent"}`}>{total.passed ? "Bestanden" : "Nicht bestanden"}</p>
-        <p className="text-[15px] text-muted">Vorschlag der Automatik. Einzelne Aufgaben kannst du unten selbst werten.</p>
+        <p className="text-[15px] text-muted">Vorschlag der Automatik. Einzelne Aufgaben kannst du unten selbst werten. Das Ergebnis wird im Fortschritt gespeichert.</p>
       </div>
 
       <table className="mt-4 w-full text-left border-t border-rule">
@@ -120,7 +125,7 @@ export function Evaluation({ exam: p, update, created }: Props) {
                     const m = { ...previous.manual };
                     if (w === undefined) delete m[e.id];
                     else m[e.id] = w;
-                    return { ...previous, manual: m, saved: false };
+                    return { ...previous, manual: m };
                   })
                 }
               />
@@ -130,10 +135,9 @@ export function Evaluation({ exam: p, update, created }: Props) {
       </ol>
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <Button kind="primary" onClick={handleSave} disabled={p.saved}>
-          {p.saved ? "Im Fortschritt gespeichert" : "Ergebnis im Fortschritt speichern"}
+        <Button kind="primary" onClick={created}>
+          Neue Prüfung
         </Button>
-        <Button onClick={created}>Neue Prüfung</Button>
         <ButtonLink href="/fortschritt/" kind="quiet">
           Zum Fortschritt
         </ButtonLink>

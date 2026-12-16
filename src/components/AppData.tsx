@@ -22,6 +22,7 @@ interface AppDataValue {
 
   cards: Record<string, Card>;
   recordAnswer: (entryId: string, exercise: Exercise, correct: boolean) => void;
+  saveCards: (updated: Card[]) => void;
   clearProgress: () => Promise<void>;
 
   bookmarks: string[];
@@ -116,6 +117,17 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
     [p],
   );
 
+  const saveCards = useCallback(
+    (updated: Card[]) => {
+      setAllCards((previous) => {
+        const created = { ...previous, ...Object.fromEntries(updated.map((card) => [`${p}|${card.id}`, card])) };
+        void save("cards", created);
+        return created;
+      });
+    },
+    [p],
+  );
+
   const clearProgress = useCallback(async () => {
     setAllCards((previous) => {
       const created = Object.fromEntries(Object.entries(previous).filter(([id]) => !id.startsWith(p + "|")));
@@ -164,6 +176,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
     entry,
     cards,
     recordAnswer,
+    saveCards,
     clearProgress,
     bookmarks,
     toggleBookmark,

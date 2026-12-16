@@ -1,4 +1,5 @@
 import type { Row } from "./grading";
+import type { Card } from "./leitner";
 import type { Catalog } from "./schema";
 import { drawExam } from "./draw";
 
@@ -11,7 +12,8 @@ export interface RunningExam {
   answers: Record<string, Row[]>;
   submittedAt: number | null;
   manual: Record<string, boolean>;
-  saved: boolean;
+  cardsBefore?: Record<string, Card | null>;
+  recordedOutcomes?: Record<string, boolean>;
 }
 
 const STORAGE_KEY = "ortskunde-exam";
@@ -64,6 +66,5 @@ export function newExam(catalog: Catalog, now: number, seed = randomSeed(now)): 
     answers: Object.fromEntries(tasks.map((a) => [a.id, emptyRows()])),
     submittedAt: null,
     manual: {},
-    saved: false,
   };
 }

@@ -11,6 +11,11 @@ describe("exam history", () => {
     expect(examHistoryOf(history, "c:muster-ff").map((entry) => entry.date)).toEqual([2]);
   });
 
+  it("replaces the result of the same exam instead of adding it twice", () => {
+    const history = withExamResult(withExamResult([], result(1), "demo"), { ...result(1), passed: false }, "demo");
+    expect(examHistoryOf(history, "demo")).toEqual([{ date: 1, passed: false, result: {}, catalog: "demo" }]);
+  });
+
   it("limits the history of one catalog without dropping others", () => {
     let history = withExamResult([], result(0), "demo");
     for (let date = 1; date <= MAX_EXAM_HISTORY_PER_CATALOG + 5; date++) history = withExamResult(history, result(date), "c:muster-ff");
